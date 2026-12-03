@@ -523,7 +523,12 @@ export const SAUNA_DAYS: string[] = [
   "2026-11-17",
   "2026-11-18",
   "2026-11-23",
-  "2026-11-25"
+  "2026-11-25",
+  "2026-12-01", // la hizo por su cuenta (apuntado el 3-dic)
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09"
 ];
 
 // Color del calendario que no sale de la etiqueta MD (p. ej. MD-2 suave, MD-1 con carga).
