@@ -1,6 +1,6 @@
 import { addDays, dateKey, daysBetween, parseDateLocal } from "@/lib/dates";
 import type { ParsedPlan } from "@/lib/plan-data";
-import { DAY_OVERRIDES, DAY_TINT_OVERRIDES, SAUNA_DAYS } from "@/lib/plan-data/calendar";
+import { DAY_OVERRIDES, DAY_TINT_OVERRIDES, POSTERIOR_FUERZA_V2_DESDE, SAUNA_DAYS } from "@/lib/plan-data/calendar";
 import type { DayPlan, DayPlanBlock, HtmlMatch, MatchVenue } from "@/lib/types";
 
 function sortedMatches(matches: HtmlMatch[]) {
@@ -228,7 +228,7 @@ function buildBlocks(
       pushProtocol(parsed, blocks, "activacion-basica-isquios-1");
       pushProtocol(parsed, blocks, isquioComplementariaForPosterior(md, microcycleHasMd5(parsed.matches, buildMdMap(parsed.matches), iso)));
       blocks.push({ kind: "section", title: "Fuerza" });
-      if (parsed.posteriorFuerzaV2.includes(iso)) {
+      if (parsed.posteriorFuerzaV2.includes(iso) || iso >= POSTERIOR_FUERZA_V2_DESDE) {
         pushProtocol(parsed, blocks, "fuerza-isquios-mancuernas-bilateral");
         const sube = iso >= "2026-11-19"; // semana del partido en domingo: más carga y 2 series en salidas a cajón
         pushProtocol(parsed, blocks, sube ? "fuerza-isquios-mancuernas-unilateral-12-5" : "fuerza-isquios-mancuernas-unilateral");
