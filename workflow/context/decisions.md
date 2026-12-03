@@ -63,3 +63,5 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
   El 4 es MD-1 con posterior-v2 (mismos 19 bloques) y color de carga, porque el sábado 5 no juega.
 - 2026-12-03: cadena posterior = la del 19-nov para siempre desde el 4-dic (`POSTERIOR_FUERZA_V2_DESDE`); la antigua (cuña, barra 40 kg) se retira.
   El trineo se queda en el MD-2 como siempre (el 19-nov no lo llevaba porque era MD-3).
+- 2026-12-03: vacaciones (13-dic → 4-ene) y pretemporada (5-25 ene) como overrides con etiqueta propia (Vac./Pret.); amistosos de invierno como override `amistoso` con `rival` (escudo real), fuera de MATCHES para no mover MD ni fuerza.
+  Cadena anterior también avanzada desde el 4-dic (`ANTERIOR_FUERZA_V2_DESDE`). J19 al domingo 31-ene 14:45 (oficial).

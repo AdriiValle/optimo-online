@@ -159,7 +159,7 @@ export const MATCHES: HtmlMatch[] = [
   },
   {
     "date": "2026-12-05",
-    "time": null,
+    "time": "14:45",
     "home": "Cracovia",
     "away": "Widzew",
     "venue": "fuera",
@@ -167,15 +167,15 @@ export const MATCHES: HtmlMatch[] = [
   },
   {
     "date": "2026-12-12",
-    "time": null,
+    "time": "17:30",
     "home": "Motor Lublin",
     "away": "Widzew",
     "venue": "fuera",
     "comp": "Ekstraklasa"
   },
   {
-    "date": "2027-01-30",
-    "time": null,
+    "date": "2027-01-31",
+    "time": "14:45",
     "home": "Widzew",
     "away": "Wisła Płock",
     "venue": "casa",
@@ -322,6 +322,9 @@ export const CRESTS: Record<string, string> = {
   "Raków Częstochowa": "/escudos/rakow.png",
   "Zagłębie Lubin": "/escudos/zaglebie.png",
   "Cracovia": "/escudos/cracovia.png",
+  "Paksi FC": "/escudos/paksi.png",
+  "Qarabağ FK": "/escudos/qarabag.png",
+  "NK Maribor": "/escudos/maribor.png",
   "Amistoso": "/escudos/blank.svg"
 };
 
@@ -343,7 +346,10 @@ export const SHORT: Record<string, string> = {
   "Pogoń Szczecin": "Pogoń",
   "Raków Częstochowa": "Raków",
   "Zagłębie Lubin": "Zagłębie",
-  "Cracovia": "Cracovia"
+  "Cracovia": "Cracovia",
+  "Paksi FC": "Paksi",
+  "Qarabağ FK": "Qarabağ",
+  "NK Maribor": "Maribor"
 };
 
 export const BASE_ONLINE: string[] = [
@@ -434,13 +440,17 @@ export const POSTERIOR_FUERZA_V2: string[] = [
   "2026-11-19"
 ];
 
+// Desde esta fecha la cadena anterior es siempre la avanzada (unilateral, zancada con mancuernas, salto con carga, hop TRX);
+// la antigua (sentadilla española a 2 y 1 pierna + salto al cajón) deja de salir.
+export const ANTERIOR_FUERZA_V2_DESDE = "2026-12-04";
+
 // Desde esta fecha la cadena posterior es siempre la del 19-nov (mancuernas, barra 60 kg, salidas a cajón con balón);
 // la antigua (cuña + mini-band + barra 40 kg) deja de salir.
 export const POSTERIOR_FUERZA_V2_DESDE = "2026-12-04";
 
-export type DayOverrideKind = "libre" | "pendiente" | "club" | "recovery-club" | "amistoso" | "anterior-v2" | "md-movido" | "isquio-sled" | "activacion-general" | "posterior-v2";
+export type DayOverrideKind = "libre" | "vacaciones" | "pretemporada" | "pendiente" | "club" | "recovery-club" | "amistoso" | "anterior-v2" | "md-movido" | "isquio-sled" | "activacion-general" | "posterior-v2";
 
-export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOverrideKind; note?: string; venue?: "casa" | "fuera"; sourceMd?: string }> = {
+export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOverrideKind; note?: string; venue?: "casa" | "fuera"; sourceMd?: string; rival?: string }> = {
   "2026-11-08": { mdTag: "MD+1", kind: "recovery-club", note: "Recovery con el club. Sin trabajo Óptimo." },
   "2026-11-09": { mdTag: "MD+2", kind: "libre", note: "Día libre." },
   "2026-11-10": { mdTag: "MD-4", kind: "libre", note: "Día libre." },
@@ -463,6 +473,49 @@ export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOver
   "2026-12-03": { mdTag: "MD-2", kind: "libre", note: "Hoy descanso: la sesión pasa a mañana." },
   "2026-12-04": { mdTag: "MD-1", kind: "posterior-v2", note: "Sesión movida del jueves 3." }
 };
+
+// Vacaciones del club: del día después del partido del 12-dic al 4-ene (ambos incluidos). Más trabajo Óptimo;
+// alguna sesión puede ser presencial en Sevilla. Las sesiones se concretan aparte.
+export const VACACIONES = { desde: "2026-12-13", hasta: "2027-01-04" };
+for (
+  let d = new Date(`${VACACIONES.desde}T12:00:00Z`);
+  d.toISOString().slice(0, 10) <= VACACIONES.hasta;
+  d.setUTCDate(d.getUTCDate() + 1)
+) {
+  DAY_OVERRIDES[d.toISOString().slice(0, 10)] = {
+    mdTag: "Vac.",
+    kind: "vacaciones",
+    note: "Vacaciones del club hasta el 4 de enero. Te pasamos las sesiones de Óptimo; alguna puede ser presencial en Sevilla."
+  };
+}
+
+// Pretemporada de invierno del club (anuncio de Widzew, 16-nov-2026): vuelta el 4-ene en Łódź,
+// concentración en Belek (Turquía) del 8 al 22-ene y amistosos allí. Los amistosos no entran en MATCHES
+// para no mover las etiquetas MD ni los días de fuerza (como el amistoso del 14-nov).
+for (let d = new Date("2027-01-05T12:00:00Z"); d.toISOString().slice(0, 10) <= "2027-01-25"; d.setUTCDate(d.getUTCDate() + 1)) {
+  const iso = d.toISOString().slice(0, 10);
+  const enBelek = iso >= "2027-01-08" && iso <= "2027-01-22";
+  DAY_OVERRIDES[iso] = {
+    mdTag: "Pret.",
+    kind: "pretemporada",
+    note: enBelek
+      ? "Pretemporada: concentración del club en Belek (Turquía), del 8 al 22 de enero."
+      : "Pretemporada con el club en Łódź."
+  };
+}
+const AMISTOSOS_INVIERNO: { date: string; rival: string }[] = [
+  { date: "2027-01-10", rival: "Paksi FC" },
+  { date: "2027-01-15", rival: "Qarabağ FK" },
+  { date: "2027-01-21", rival: "NK Maribor" }
+];
+for (const a of AMISTOSOS_INVIERNO) {
+  DAY_OVERRIDES[a.date] = {
+    mdTag: "MD",
+    kind: "amistoso",
+    rival: a.rival,
+    note: "Amistoso de pretemporada en Belek (Turquía). Hora sin publicar."
+  };
+}
 
 // Días con exposición a sauna (bloque "Sauna" en el entrenamiento + marca en el calendario).
 export const SAUNA_DAYS: string[] = [

@@ -1,6 +1,12 @@
 import { addDays, dateKey, daysBetween, parseDateLocal } from "@/lib/dates";
 import type { ParsedPlan } from "@/lib/plan-data";
-import { DAY_OVERRIDES, DAY_TINT_OVERRIDES, POSTERIOR_FUERZA_V2_DESDE, SAUNA_DAYS } from "@/lib/plan-data/calendar";
+import {
+  ANTERIOR_FUERZA_V2_DESDE,
+  DAY_OVERRIDES,
+  DAY_TINT_OVERRIDES,
+  POSTERIOR_FUERZA_V2_DESDE,
+  SAUNA_DAYS
+} from "@/lib/plan-data/calendar";
 import type { DayPlan, DayPlanBlock, HtmlMatch, MatchVenue } from "@/lib/types";
 
 function sortedMatches(matches: HtmlMatch[]) {
@@ -258,7 +264,7 @@ function buildBlocks(
       pushProtocol(parsed, blocks, "caballero-subida-posicion-a");
       pushProtocol(parsed, blocks, "caballero-tandem");
       blocks.push({ kind: "section", title: "Fuerza" });
-      if (parsed.anteriorFuerzaV2.includes(iso)) {
+      if (parsed.anteriorFuerzaV2.includes(iso) || iso >= ANTERIOR_FUERZA_V2_DESDE) {
         pushProtocol(parsed, blocks, "fuerza-cuadriceps-unilateral");
         pushProtocol(parsed, blocks, "fuerza-cuadriceps-zancada-caballero-mancuernas");
         pushProtocol(parsed, blocks, "fuerza-cuadriceps-salto-cajon-carga");
@@ -384,19 +390,22 @@ function buildOverridePlan(
   }
   const titles: Record<string, string> = {
     libre: "Libre",
+    vacaciones: "Vacaciones",
+    pretemporada: "Pretemporada",
     pendiente: "Pendiente",
     club: "Club",
     "recovery-club": "Recovery club",
     amistoso: "Amistoso"
   };
+  const rivalShort = o.rival ? parsed.shortNames[o.rival] ?? o.rival : null;
   return {
     date: iso,
     mdTag: o.mdTag,
-    title: titles[o.kind] ?? o.kind,
+    title: o.kind === "amistoso" && rivalShort ? `Amistoso · ${rivalShort}` : titles[o.kind] ?? o.kind,
     minutes: null,
     blocks: [{ kind: "note", text: o.note ?? titles[o.kind] ?? o.kind }],
     ...(o.kind === "amistoso"
-      ? { matchOpponent: "Amistoso", matchVenue: o.venue ?? null, matchTime: null, matchCompetition: "Amistoso" }
+      ? { matchOpponent: o.rival ?? "Amistoso", matchVenue: o.venue ?? null, matchTime: null, matchCompetition: "Amistoso" }
       : empty)
   };
 }
