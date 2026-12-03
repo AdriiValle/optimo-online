@@ -61,3 +61,5 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
   Trabajo sigue en `dev`.
 - 2026-12-03: Ricardo no entrena el jueves 3 (cansado): día en blanco con su etiqueta MD-2 (como el 24-nov) y la sesión entera pasa al viernes 4.
   El 4 es MD-1 con posterior-v2 (mismos 19 bloques) y color de carga, porque el sábado 5 no juega.
+- 2026-12-03: cadena posterior = la del 19-nov para siempre desde el 4-dic (`POSTERIOR_FUERZA_V2_DESDE`); la antigua (cuña, barra 40 kg) se retira.
+  El trineo se queda en el MD-2 como siempre (el 19-nov no lo llevaba porque era MD-3).

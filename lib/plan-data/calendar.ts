@@ -434,6 +434,10 @@ export const POSTERIOR_FUERZA_V2: string[] = [
   "2026-11-19"
 ];
 
+// Desde esta fecha la cadena posterior es siempre la del 19-nov (mancuernas, barra 60 kg, salidas a cajón con balón);
+// la antigua (cuña + mini-band + barra 40 kg) deja de salir.
+export const POSTERIOR_FUERZA_V2_DESDE = "2026-12-04";
+
 export type DayOverrideKind = "libre" | "pendiente" | "club" | "recovery-club" | "amistoso" | "anterior-v2" | "md-movido" | "isquio-sled" | "activacion-general" | "posterior-v2";
 
 export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOverrideKind; note?: string; venue?: "casa" | "fuera"; sourceMd?: string }> = {
