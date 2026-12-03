@@ -59,3 +59,5 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
   `workflow/context/design-system.md` es el patrón de familia para otras apps Óptimo.
 - 2026-11-05: OK → merge `dev` a `main` (`5402204`) y push. Producción = look Óptimo + Apple.
   Trabajo sigue en `dev`.
+- 2026-12-03: Ricardo no entrena el jueves 3 (cansado): día en blanco con su etiqueta MD-2 (como el 24-nov) y la sesión entera pasa al viernes 4.
+  El 4 es MD-1 con posterior-v2 (mismos 19 bloques) y color de carga, porque el sábado 5 no juega.
