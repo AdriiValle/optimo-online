@@ -9,6 +9,8 @@ import { LogoutButton } from "@/app/logout-button";
 import { HeaderActions } from "@/app/components/header-actions";
 import { BrandHeader } from "@/app/components/brand-header";
 import { HeaderBackButton } from "@/app/components/header-back-button";
+import { runsBetween } from "@/lib/runs";
+import type { AnalysisInput } from "@/lib/run-analysis";
 import { HomeClient } from "./home-client";
 
 export default async function AthleteHome({
@@ -41,7 +43,48 @@ export default async function AthleteHome({
     isAdmin ? withRls(ctx, (tx) => athleteProfile(tx, id)) : null
   ]);
   if (!home) notFound();
+  // El deportista running ve su propia ficha física (sin dieta). Solo running: el resto no hace esta lectura.
+  const selfProfile =
+    !isAdmin && home.athlete.sport === "running" ? await withRls(ctx, (tx) => athleteProfile(tx, id)) : null;
   const data = { home, history, adminIntegration, profile };
+  // Análisis de carreras: solo admin + running. 210 d cubren 6 meses naturales + la crónica de 28 d del más antiguo.
+  const runAnalysis = isAdmin && home.athlete.sport === "running" ? await loadRunAnalysis() : null;
+  async function loadRunAnalysis(): Promise<AnalysisInput> {
+    const from = dateKey(addDays(parseDateLocal(historyTo), -209));
+    const [runs, diaries] = await Promise.all([
+      withRls(ctx, (tx) => runsBetween(tx, id, from, historyTo)),
+      withRls(ctx, (tx) => diaryHistory(tx, id, from, historyTo))
+    ]);
+    // Filas tal cual: los null siguen siendo null (un dato que falta no cuenta).
+    return {
+      athlete: { hr_max: profile?.hrMax ?? null, hr_zones: profile?.hrZones ?? null },
+      runs: runs.map((r) => ({
+        date: r.date,
+        distance_km: r.distanceKm,
+        duration_s: r.durationS,
+        avg_hr: r.avgHr,
+        max_hr: r.maxHr,
+        rpe: r.rpe,
+        z1_s: r.zones?.[0] ?? null,
+        z2_s: r.zones?.[1] ?? null,
+        z3_s: r.zones?.[2] ?? null,
+        z4_s: r.zones?.[3] ?? null,
+        z5_s: r.zones?.[4] ?? null,
+        pain: r.pain
+      })),
+      diaries: diaries.map((d) => ({
+        date: d.date,
+        hrv: d.hrv,
+        hrv_score: d.hrvScore ?? null,
+        ans_balance: d.ansBalance ?? null,
+        sleep_rating: d.sleepRating ?? null,
+        pain: d.pain ?? null
+      }))
+    };
+  }
+  // Solo los escudos de los rivales de sus planes: el resto del mapa no viaja al cliente.
+  const opponents = new Set(home.plans.map((p) => p.matchOpponent).filter(Boolean));
+  const crests = Object.fromEntries(Object.entries(planData.crests).filter(([name]) => opponents.has(name)));
 
   return (
     <>
@@ -55,7 +98,7 @@ export default async function AthleteHome({
           plans={data.home.plans}
           diary={data.home.diary}
           injuries={data.home.injuries}
-          crests={planData.crests}
+          crests={crests}
           canEdit={isAdmin || user.athleteId === id}
           isAdmin={isAdmin}
           history={data.history}
@@ -71,10 +114,35 @@ export default async function AthleteHome({
                   heightCm: data.profile.heightCm,
                   weightKg: data.profile.weightKg,
                   allergies: data.profile.allergies,
-                  intolerances: data.profile.intolerances
+                  intolerances: data.profile.intolerances,
+                  hrMax: data.profile.hrMax,
+                  hrZones: data.profile.hrZones
                 }
               : null
           }
+          selfProfile={
+            selfProfile
+              ? {
+                  birthDate: selfProfile.birthDate,
+                  heightCm: selfProfile.heightCm,
+                  weightKg: selfProfile.weightKg,
+                  hrMax: selfProfile.hrMax
+                }
+              : null
+          }
+          hasMeals={data.home.hasMeals}
+          runHeart={
+            data.home.athlete.sport === "running"
+              ? isAdmin
+                ? data.profile
+                  ? { hrMax: data.profile.hrMax, hrZones: data.profile.hrZones }
+                  : null
+                : selfProfile
+                  ? { hrMax: selfProfile.hrMax, hrZones: selfProfile.hrZones }
+                  : null
+              : null
+          }
+          runAnalysis={runAnalysis}
           callbackDevice={callbackDevice}
           callbackMsg={callbackMsg}
         />

@@ -199,8 +199,28 @@ export async function dayPlansForAthlete(tx: Tx, athleteId: string) {
   );
 }
 
+/** Columnas de recuperación de running en `diaries` (numeric llega como texto). */
+type RecoveryRow = {
+  hrv_score: string | number | null;
+  ans_balance: string | number | null;
+  sleep_rating: number | null;
+  pain: boolean | null;
+  pain_zone: string | null;
+};
+
+function mapRecovery(r: RecoveryRow) {
+  const num = (v: string | number | null | undefined) => (v === null || v === undefined ? null : Number(v));
+  return {
+    hrvScore: num(r.hrv_score),
+    ansBalance: num(r.ans_balance),
+    sleepRating: r.sleep_rating ?? null,
+    pain: r.pain ?? null,
+    painZone: r.pain_zone ?? null
+  };
+}
+
 export async function diaryFor(tx: Tx, athleteId: string, date: string) {
-  const rows = await tx<{
+  const rows = await tx<({
     athlete_id: string;
     date: string;
     sleep_hours: string | number | null;
@@ -216,8 +236,9 @@ export async function diaryFor(tx: Tx, athleteId: string, date: string) {
     free_note: string | null;
     device_source: Diary["deviceSource"] | null;
     device_synced_at: string | null;
-  }[]>`
-    select athlete_id, date::text, sleep_hours, sleep_quality, recovery, hrv, resting_hr, rpe, feeling, km, avg_hr, diet_note, free_note, device_source, device_synced_at::text
+  } & RecoveryRow)[]>`
+    select athlete_id, date::text, sleep_hours, sleep_quality, recovery, hrv, resting_hr, rpe, feeling, km, avg_hr, diet_note, free_note, device_source, device_synced_at::text,
+      hrv_score, ans_balance, sleep_rating, pain, pain_zone
     from diaries
     where athlete_id = ${athleteId} and date = ${date}::date
     limit 1
@@ -240,12 +261,13 @@ export async function diaryFor(tx: Tx, athleteId: string, date: string) {
     dietNote: r.diet_note, // molestias (UI deportista); columna legacy diet_note
     freeNote: r.free_note,
     deviceSource: r.device_source ?? null,
-    deviceSyncedAt: r.device_synced_at
+    deviceSyncedAt: r.device_synced_at,
+    ...mapRecovery(r)
   } satisfies Diary;
 }
 
 export async function diaryHistory(tx: Tx, athleteId: string, from: string, to: string): Promise<Diary[]> {
-  const rows = await tx<{
+  const rows = await tx<({
     athlete_id: string;
     date: string;
     sleep_hours: string | number | null;
@@ -261,8 +283,9 @@ export async function diaryHistory(tx: Tx, athleteId: string, from: string, to: 
     free_note: string | null;
     device_source: Diary["deviceSource"] | null;
     device_synced_at: string | null;
-  }[]>`
-    select athlete_id, date::text, sleep_hours, sleep_quality, recovery, hrv, resting_hr, rpe, feeling, km, avg_hr, diet_note, free_note, device_source, device_synced_at::text
+  } & RecoveryRow)[]>`
+    select athlete_id, date::text, sleep_hours, sleep_quality, recovery, hrv, resting_hr, rpe, feeling, km, avg_hr, diet_note, free_note, device_source, device_synced_at::text,
+      hrv_score, ans_balance, sleep_rating, pain, pain_zone
     from diaries
     where athlete_id = ${athleteId} and date between ${from}::date and ${to}::date
     order by date asc
@@ -284,7 +307,8 @@ export async function diaryHistory(tx: Tx, athleteId: string, from: string, to: 
       dietNote: r.diet_note,
       freeNote: r.free_note,
       deviceSource: r.device_source ?? null,
-      deviceSyncedAt: r.device_synced_at
+      deviceSyncedAt: r.device_synced_at,
+      ...mapRecovery(r)
     })
   );
 }
@@ -353,7 +377,7 @@ type DiaryJson = {
   free_note: string | null;
   device_source?: Diary["deviceSource"] | null;
   device_synced_at?: string | null;
-};
+} & Partial<RecoveryRow>;
 
 type IntegrationJson = {
   provider: IntegrationInfo["provider"];
@@ -403,7 +427,14 @@ function mapDiaryJson(r: DiaryJson): Diary {
     dietNote: r.diet_note, // molestias (UI deportista); columna legacy diet_note
     freeNote: r.free_note,
     deviceSource: r.device_source ?? null,
-    deviceSyncedAt: r.device_synced_at ?? null
+    deviceSyncedAt: r.device_synced_at ?? null,
+    ...mapRecovery({
+      hrv_score: r.hrv_score ?? null,
+      ans_balance: r.ans_balance ?? null,
+      sleep_rating: r.sleep_rating ?? null,
+      pain: r.pain ?? null,
+      pain_zone: r.pain_zone ?? null
+    })
   };
 }
 
@@ -459,9 +490,11 @@ export async function athleteHome(tx: Tx, athleteId: string, date: string) {
       diary: DiaryJson | null;
       injuries: InjuryJson[] | null;
       polar_integration: IntegrationJson | null;
+      has_meals: boolean;
     }[]
   >`
     select
+      exists(select 1 from meal_slots m where m.athlete_id = ${athleteId}) as has_meals,
       (
         select jsonb_build_object(
           'id', a.id,
@@ -517,7 +550,12 @@ export async function athleteHome(tx: Tx, athleteId: string, date: string) {
           'diet_note', d.diet_note,
           'free_note', d.free_note,
           'device_source', d.device_source,
-          'device_synced_at', d.device_synced_at
+          'device_synced_at', d.device_synced_at,
+          'hrv_score', d.hrv_score,
+          'ans_balance', d.ans_balance,
+          'sleep_rating', d.sleep_rating,
+          'pain', d.pain,
+          'pain_zone', d.pain_zone
         )
         from diaries d
         where d.athlete_id = ${athleteId} and d.date = ${date}::date
@@ -560,7 +598,9 @@ export async function athleteHome(tx: Tx, athleteId: string, date: string) {
     ),
     diary: row.diary ? mapDiaryJson(row.diary) : null,
     injuries: (row.injuries ?? []).map(mapInjuryJson),
-    polarIntegration: mapIntegrationJson(row.polar_integration)
+    polarIntegration: mapIntegrationJson(row.polar_integration),
+    /** Algún plato en cualquier día: sin ninguno, el jugador ve un vacío en vez del segmentado Hoy/Semana/Compra. */
+    hasMeals: row.has_meals
   };
 }
 
@@ -1243,10 +1283,18 @@ export type AthleteDietProfile = {
   targetOverrides: TargetOverrides | null;
 };
 
-export type AthleteProfile = AthleteBodyProfile & AthleteDietProfile;
+/** Frecuencia cardiaca: FC máx (la edita también el deportista) y 4 límites superiores de zona en % (solo admin). */
+export type AthleteHeartProfile = { hrMax: number | null; hrZones: number[] };
 
-/** Cambios del perfil: la ficha física va entera; de la parte de dieta, solo lo que llega. */
-export type AthleteProfilePatch = { body?: AthleteBodyProfile; diet?: Partial<AthleteDietProfile> };
+export type AthleteProfile = AthleteBodyProfile & AthleteDietProfile & AthleteHeartProfile;
+
+/** Cambios del perfil: la ficha física va entera; de la parte de dieta y de FC, solo lo que llega. */
+export type AthleteProfilePatch = {
+  body?: AthleteBodyProfile;
+  diet?: Partial<AthleteDietProfile>;
+  hrMax?: number | null;
+  hrZones?: number[];
+};
 
 export async function athleteProfile(tx: Tx, athleteId: string): Promise<AthleteProfile | null> {
   const rows = await tx<
@@ -1259,10 +1307,12 @@ export async function athleteProfile(tx: Tx, athleteId: string): Promise<Athlete
       show_numbers: boolean | null;
       diet_goal: string | null;
       target_overrides: unknown;
+      hr_max: number | null;
+      hr_zones: number[] | null;
     }[]
   >`
     select birth_date::text, height_cm::text, weight_kg::text, allergies, intolerances, show_numbers, diet_goal,
-      target_overrides
+      target_overrides, hr_max, hr_zones
     from athletes where id = ${athleteId} limit 1
   `;
   const r = rows[0];
@@ -1276,12 +1326,16 @@ export async function athleteProfile(tx: Tx, athleteId: string): Promise<Athlete
     intolerances: r.intolerances ?? [],
     showNumbers: r.show_numbers ?? false,
     dietGoal: r.diet_goal,
-    targetOverrides: parseTargetOverrides(r.target_overrides)
+    targetOverrides: parseTargetOverrides(r.target_overrides),
+    hrMax: r.hr_max,
+    hrZones: (r.hr_zones ?? [60, 70, 80, 90]).map(Number)
   };
 }
 
 /**
- * Ficha física: admin escribe directo (RLS); la nutricionista asignada pasa por la función security definer.
+ * Ficha física: admin y deportista propio (la ruta ya lo comprobó) escriben directo; la nutricionista asignada
+ * pasa por la función security definer. FC máx y zonas: directo (la ruta solo deja zonas al admin y el
+ * trigger `athletes_keep_nutrition_fields` las protege igualmente del deportista).
  * Dieta: siempre por `nutritionist_set_athlete_diet_profile` (admite admin y nutricionista asignada),
  * mezclando lo que llega con lo guardado. Todo en la misma transacción.
  */
@@ -1296,6 +1350,16 @@ export async function updateAthleteProfile(tx: Tx, athleteId: string, patch: Ath
     const rows = await tx<{ id: string }[]>`
       update athletes set birth_date = ${p.birthDate}::date, height_cm = ${p.heightCm}, weight_kg = ${p.weightKg}
       where id = ${athleteId} returning id
+    `;
+    if (!rows.length) return false;
+  }
+  if (patch.hrMax !== undefined) {
+    const rows = await tx<{ id: string }[]>`update athletes set hr_max = ${patch.hrMax} where id = ${athleteId} returning id`;
+    if (!rows.length) return false;
+  }
+  if (patch.hrZones !== undefined) {
+    const rows = await tx<{ id: string }[]>`
+      update athletes set hr_zones = ${patch.hrZones}::smallint[] where id = ${athleteId} returning id
     `;
     if (!rows.length) return false;
   }

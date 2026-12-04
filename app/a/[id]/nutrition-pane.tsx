@@ -16,13 +16,18 @@ type Props = {
   canEdit: boolean;
   /** Si llega, vista del jugador: segmentado Hoy · Semana · Compra con el menú de ese día. */
   menuDate?: string;
+  /**
+   * false = no tiene ningún plato en ningún día. Si además no hay suplementos ni indicaciones, el jugador
+   * ve una sola tarjeta vacía en vez del segmentado (Hoy/Semana/Compra estarían vacíos los tres).
+   */
+  hasMenu?: boolean;
 };
 
 function emptySupplement(): SupplementEntry {
   return { name: "", time: "", notes: null };
 }
 
-export function NutritionPane({ athleteId, initialDietNotes, initialSupplements, canEdit, menuDate }: Props) {
+export function NutritionPane({ athleteId, initialDietNotes, initialSupplements, canEdit, menuDate, hasMenu = true }: Props) {
   const [dietNotes, setDietNotes] = useState(initialDietNotes ?? "");
   const [supplements, setSupplements] = useState<SupplementEntry[]>(
     initialSupplements.length ? initialSupplements : []
@@ -193,6 +198,21 @@ export function NutritionPane({ athleteId, initialDietNotes, initialSupplements,
       </div>
     </section>
   );
+
+  const nothingYet = !canEdit && !hasMenu && !initialSupplements.length && !initialDietNotes?.trim();
+  if (nothingYet) {
+    return (
+      <div className="dash-pane nut-pane">
+        <section className="card day-empty" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 3v5.5a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17.5 21V3c-2 1.4-3 3.9-3 7v4h3" />
+          </svg>
+          <strong>Aún no tienes menú</strong>
+          <span>Tu menú aparecerá aquí cuando esté listo.</span>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="dash-pane nut-pane">

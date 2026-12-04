@@ -76,6 +76,41 @@ export type Diary = {
   freeNote: string | null;
   deviceSource?: "polar" | "amazfit" | "whoop" | null;
   deviceSyncedAt?: string | null;
+  /**
+   * Recuperación de running (3-dic-2026). Opcionales en el tipo para que los stubs que ya existen
+   * (`analisis.tsx`) no cambien; las 3 lecturas de `lib/queries.ts` las rellenan siempre.
+   */
+  /** Nota HRV del reloj, 0–10 (un decimal). */
+  hrvScore?: number | null;
+  /** Balance simpático/parasimpático, −5…+5 (un decimal). */
+  ansBalance?: number | null;
+  /** Sueño valorado 0–10 (distinto de `sleepQuality` 1–100 del reloj). */
+  sleepRating?: number | null;
+  /** Molestias sí/no; null = no contestado. El texto va en `dietNote`. */
+  pain?: boolean | null;
+  painZone?: string | null;
+};
+
+/** Carrera registrada (tabla `runs`, varias por día). */
+export type Run = {
+  id: string;
+  athleteId: string;
+  date: string;
+  distanceKm: number;
+  durationS: number;
+  avgHr: number | null;
+  maxHr: number | null;
+  /** 0–10, obligatorio: sRPE = min × RPE es la carga principal. */
+  rpe: number;
+  /** Segundos en Z1..Z5; las 5 o ninguna (null). */
+  zones: [number, number, number, number, number] | null;
+  pain: boolean;
+  painZone: string | null;
+  painNote: string | null;
+  note: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type IntegrationProvider = "polar" | "amazfit" | "whoop";
