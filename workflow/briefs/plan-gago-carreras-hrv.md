@@ -1,5 +1,5 @@
 # Plan: Francisco Gago — acceso, perfil, carreras, recuperación y análisis
-Escrito: 2026-12-03 · estado: en curso 2026-12-04 (los 5 pasos hechos; falta visto bueno de Adrián, commit y main)
+Escrito: 2026-12-03 · estado: hecho 2026-12-04 (visto bueno de Adrián; en main d298086, Vercel Ready; Francisco con contraseña y WhatsApp enviado)
 
 Cajón: app. Difícil (BD de producción + auth + UI). Master: chat del 3-dic (sesión hija).
 
