@@ -65,3 +65,6 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
   El trineo se queda en el MD-2 como siempre (el 19-nov no lo llevaba porque era MD-3).
 - 2026-12-03: vacaciones (13-dic → 4-ene) y pretemporada (5-25 ene) como overrides con etiqueta propia (Vac./Pret.); amistosos de invierno como override `amistoso` con `rival` (escudo real), fuera de MATCHES para no mover MD ni fuerza.
   Cadena anterior también avanzada desde el 4-dic (`ANTERIOR_FUERZA_V2_DESDE`). J19 al domingo 31-ene 14:45 (oficial).
+- 2026-12-03: Francisco Gago (running): carreras en tabla nueva `runs` (varias por día, tiempo en Z1–Z5, RPE obligatorio) y recuperación en `diaries` (+ `hrv_score`, `ans_balance`, `sleep_rating`, `pain`, `pain_zone`); zonas = 5 por % de FC máx (`athletes.hr_max`, `hr_zones` solo admin).
+  Carga = sRPE con ACWR 7/28 copiada de Control de Carga (pádel); la ACWR no entra en el estado hasta 28 d de historial y la línea base HRV pide ≥ 7 valores, para no dar «En equilibrio» sin datos.
+  La app conecta con BYPASSRLS: la barrera real es `canSeeAthlete` sobre la fila guardada en cada ruta (probado con 404). Backup antes de migrar prod: rama Neon `backup-pre-gago-2026-12-03`.
