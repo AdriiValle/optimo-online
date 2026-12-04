@@ -751,3 +751,74 @@ button.cal-title:active { transform: scale(var(--press-scale)); transition-durat
 .day-sauna-text { display: flex; flex-direction: column; min-width: 0; }
 .day-sauna-text strong { font: var(--t-headline); }
 .day-sauna-text span { color: var(--label-secondary); font: var(--t-footnote); font-variant-numeric: tabular-nums; }
+
+/* —— Registro (running, Francisco Gago): recuperación del día + carreras + sheet de carrera —— */
+.run-log .list-group:has(+ .run-error) { margin-bottom: var(--space-2); }
+.run-error { margin: 0 0 var(--space-1); padding: 0 var(--row-inset); }
+.run-log .run-error:not(:has(+ .run-error)) { margin-bottom: var(--space-5); }
+/* Balance S/P: botón ± (el teclado decimal de iOS no tiene «−»). */
+.run-sign {
+  flex-shrink: 0;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  margin: 0 calc(var(--space-1) * -1) 0 auto;
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--fill-tertiary);
+  color: var(--accent-text);
+  font: var(--t-body-row);
+  cursor: pointer;
+}
+@media (pointer: fine) {
+  .run-sign { min-width: 36px; min-height: 36px; }
+}
+.run-sign:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.run-sign + .diary-input { margin-left: 0; }
+.run-pain-row { gap: var(--space-3); }
+.run-rec > .btn { margin-bottom: var(--space-8); }
+.diary-row:has(.run-sign) .list-row-main { min-width: 0; overflow-wrap: anywhere; }
+.run-yesno { flex-shrink: 0; margin-left: auto; }
+.run-yesno > button { min-width: 3.5rem; }
+
+/* Carreras */
+.run-runs { display: flex; flex-direction: column; }
+.run-row { width: 100%; text-align: left; }
+.run-row-title { font-variant-numeric: tabular-nums; }
+.run-row .list-row-sub { font-variant-numeric: tabular-nums; }
+.run-pain-tag { color: var(--danger); }
+.run-empty { color: var(--label-secondary); }
+.run-skel { width: 55%; height: 0.875rem; }
+.run-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--row-inset); }
+.run-state .alert { margin: 0; }
+.diary .list-group + .diary-feedback:not(:empty) { margin-top: calc(var(--space-6) * -1 + var(--space-2)); }
+.run-add { margin-bottom: var(--space-6); }
+.run-week-total .list-row-detail { font-variant-numeric: tabular-nums; }
+
+/* Sheet de carrera: duración h:mm:ss y zonas min:s en la misma fila de campo */
+.run-dur { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+.run-dur-part { display: inline-flex; align-items: center; gap: var(--space-1); }
+.run-dur .nut-field-input { flex: 0 0 3.25em; width: 3.25em; padding-inline: var(--space-1); text-align: center; }
+.run-dur .nut-field-input::placeholder { color: var(--label-tertiary); }
+.run-dur-sep { color: var(--label-secondary); }
+.run-dur-row .nut-field-label { display: flex; flex-direction: column; }
+.run-form .nut-field-label .list-row-sub { display: block; }
+.run-unit:empty { display: none; }
+.run-note textarea {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  margin: 0;
+  padding: var(--space-3) var(--row-inset);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--label);
+  font: var(--t-body-row);
+  resize: vertical;
+}
+.run-note textarea:focus { outline: var(--focus-ring); outline-offset: -2px; }
+.run-form .run-note { margin-bottom: var(--space-5); }
+.run-delete { margin-top: var(--space-2); }
+.run-delete .list-row--danger { width: 100%; justify-content: center; }
+.run-confirm { flex: 1 1 100%; margin: 0 0 var(--space-1); color: var(--label-secondary); font: var(--t-footnote); letter-spacing: var(--ls-footnote); }

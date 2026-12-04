@@ -9,6 +9,7 @@ workflow/secrets.local.md
 .vercel
 node_modules
 .next
+/.next-*
 *.tsbuildinfo
 *.log
 *.mp4

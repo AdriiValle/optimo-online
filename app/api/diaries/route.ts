@@ -24,7 +24,13 @@ const BodySchema = z.object({
   avgHr: z.number().int().min(20).max(220).nullable().optional(),
   /** Molestias del deportista; columna BD `diet_note` (legacy). */
   dietNote: z.string().max(4000).nullable().optional(),
-  freeNote: z.string().max(4000).nullable().optional()
+  freeNote: z.string().max(4000).nullable().optional(),
+  /** Recuperación del día (running, paso 4). Rangos = CHECK de la migración Gago. */
+  hrvScore: z.number().min(0).max(10).nullable().optional(),
+  ansBalance: z.number().min(-5).max(5).nullable().optional(),
+  sleepRating: z.number().int().min(0).max(10).nullable().optional(),
+  pain: z.boolean().nullable().optional(),
+  painZone: z.string().max(80).nullable().optional()
 });
 
 type DiaryField =
@@ -37,7 +43,12 @@ type DiaryField =
   | "km"
   | "avgHr"
   | "dietNote"
-  | "freeNote";
+  | "freeNote"
+  | "hrvScore"
+  | "ansBalance"
+  | "sleepRating"
+  | "pain"
+  | "painZone";
 
 const FIELD_TO_KEY: Record<DiaryField, string> = {
   sleepHours: "sleepHours",
@@ -49,7 +60,12 @@ const FIELD_TO_KEY: Record<DiaryField, string> = {
   km: "km",
   avgHr: "avgHr",
   dietNote: "dietNote",
-  freeNote: "freeNote"
+  freeNote: "freeNote",
+  hrvScore: "hrvScore",
+  ansBalance: "ansBalance",
+  sleepRating: "sleepRating",
+  pain: "pain",
+  painZone: "painZone"
 };
 
 function touchedFields(raw: Record<string, unknown>): Set<DiaryField> {
@@ -106,6 +122,11 @@ export async function POST(req: Request) {
     const tAvg = touch.has("avgHr");
     const tDiet = touch.has("dietNote");
     const tFree = touch.has("freeNote");
+    const tHrvScore = touch.has("hrvScore");
+    const tAns = touch.has("ansBalance");
+    const tSleepRating = touch.has("sleepRating");
+    const tPain = touch.has("pain");
+    const tPainZone = touch.has("painZone");
 
     const sleepHours = tSleep ? (d.sleepHours ?? null) : null;
     const sleepQuality = tQuality ? (d.sleepQuality ?? null) : null;
@@ -117,11 +138,18 @@ export async function POST(req: Request) {
     const avgHr = tAvg ? (d.avgHr ?? null) : null;
     const dietNote = tDiet ? (d.dietNote ?? null) : null;
     const freeNote = tFree ? (d.freeNote ?? null) : null;
+    // numeric(3,1): se redondea a 1 decimal como lo guardará la BD.
+    const hrvScore = tHrvScore && d.hrvScore != null ? Math.round(d.hrvScore * 10) / 10 : null;
+    const ansBalance = tAns && d.ansBalance != null ? Math.round(d.ansBalance * 10) / 10 : null;
+    const sleepRating = tSleepRating ? (d.sleepRating ?? null) : null;
+    const pain = tPain ? (d.pain ?? null) : null;
+    const painZone = tPainZone ? (d.painZone?.trim() || null) : null;
 
     await tx`
       insert into diaries (
         athlete_id, date, sleep_hours, sleep_quality, recovery, hrv, resting_hr,
-        rpe, feeling, km, avg_hr, diet_note, free_note
+        rpe, feeling, km, avg_hr, diet_note, free_note,
+        hrv_score, ans_balance, sleep_rating, pain, pain_zone
       ) values (
         ${d.athleteId}, ${d.date}::date,
         ${tSleep ? sleepHours : null},
@@ -134,7 +162,12 @@ export async function POST(req: Request) {
         ${tKm ? km : null},
         ${tAvg ? avgHr : null},
         ${tDiet ? dietNote : null},
-        ${tFree ? freeNote : null}
+        ${tFree ? freeNote : null},
+        ${hrvScore},
+        ${ansBalance},
+        ${sleepRating},
+        ${pain},
+        ${painZone}
       )
       on conflict (athlete_id, date) do update set
         sleep_hours = case when ${tSleep} then excluded.sleep_hours else diaries.sleep_hours end,
@@ -146,7 +179,12 @@ export async function POST(req: Request) {
         km = case when ${tKm} then excluded.km else diaries.km end,
         avg_hr = case when ${tAvg} then excluded.avg_hr else diaries.avg_hr end,
         diet_note = case when ${tDiet} then excluded.diet_note else diaries.diet_note end,
-        free_note = case when ${tFree} then excluded.free_note else diaries.free_note end
+        free_note = case when ${tFree} then excluded.free_note else diaries.free_note end,
+        hrv_score = case when ${tHrvScore} then excluded.hrv_score else diaries.hrv_score end,
+        ans_balance = case when ${tAns} then excluded.ans_balance else diaries.ans_balance end,
+        sleep_rating = case when ${tSleepRating} then excluded.sleep_rating else diaries.sleep_rating end,
+        pain = case when ${tPain} then excluded.pain else diaries.pain end,
+        pain_zone = case when ${tPainZone} then excluded.pain_zone else diaries.pain_zone end
     `;
     return diaryFor(tx, d.athleteId, d.date);
   });

@@ -756,7 +756,8 @@ CREATE POLICY food_swaps_write ON food_swaps FOR ALL
   USING (app_is_admin() OR app_is_nutritionist())
   WITH CHECK (app_is_admin() OR app_is_nutritionist());
 
--- El deportista puede actualizar su fila (athletes_update), pero no los campos que fija la nutricionista.
+-- El deportista puede actualizar su fila (athletes_update), pero no los campos que fija la nutricionista
+-- ni sus zonas de FC (hr_zones, las fija el admin; hr_max sí la edita él).
 CREATE OR REPLACE FUNCTION athletes_keep_nutrition_fields() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -766,6 +767,7 @@ BEGIN
     NEW.show_numbers := OLD.show_numbers;
     NEW.target_overrides := OLD.target_overrides;
     NEW.diet_goal := OLD.diet_goal;
+    NEW.hr_zones := OLD.hr_zones;
   END IF;
   RETURN NEW;
 END;
@@ -808,3 +810,67 @@ BEGIN
   RETURN FOUND;
 END;
 $$;
+
+-- Francisco Gago (3-dic-2026): FC máx y zonas del deportista, recuperación diaria y carreras.
+-- Zonas: 5 zonas por % de FC máx; hr_zones = 4 límites superiores (Z1..Z4), Z5 = por encima.
+ALTER TABLE athletes ADD COLUMN IF NOT EXISTS hr_max smallint
+  CHECK (hr_max BETWEEN 120 AND 230);
+ALTER TABLE athletes ADD COLUMN IF NOT EXISTS hr_zones smallint[] NOT NULL DEFAULT '{60,70,80,90}'
+  CHECK (COALESCE(
+    array_ndims(hr_zones) = 1
+    AND array_length(hr_zones, 1) = 4
+    AND hr_zones[1] >= 40
+    AND hr_zones[1] < hr_zones[2]
+    AND hr_zones[2] < hr_zones[3]
+    AND hr_zones[3] < hr_zones[4]
+    AND hr_zones[4] <= 100,
+    false));
+
+-- Recuperación diaria (diaries). pain null = no contestado; las molestias en texto siguen en diet_note.
+ALTER TABLE diaries ADD COLUMN IF NOT EXISTS hrv_score numeric(3,1)
+  CHECK (hrv_score BETWEEN 0 AND 10);
+ALTER TABLE diaries ADD COLUMN IF NOT EXISTS ans_balance numeric(3,1)
+  CHECK (ans_balance BETWEEN -5 AND 5);
+ALTER TABLE diaries ADD COLUMN IF NOT EXISTS sleep_rating smallint
+  CHECK (sleep_rating BETWEEN 0 AND 10);
+ALTER TABLE diaries ADD COLUMN IF NOT EXISTS pain boolean;
+ALTER TABLE diaries ADD COLUMN IF NOT EXISTS pain_zone text
+  CHECK (char_length(pain_zone) <= 80);
+
+-- Carreras (varias por día). Tiempo por zona: las 5 nulas o las 5 con valor.
+CREATE TABLE IF NOT EXISTS runs (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  athlete_id uuid NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  date date NOT NULL,
+  distance_km numeric(6,2) NOT NULL CHECK (distance_km > 0 AND distance_km <= 300),
+  duration_s integer NOT NULL CHECK (duration_s > 0 AND duration_s <= 86400),
+  avg_hr smallint CHECK (avg_hr BETWEEN 30 AND 240),
+  max_hr smallint CHECK (max_hr BETWEEN 30 AND 240),
+  rpe smallint NOT NULL CHECK (rpe BETWEEN 0 AND 10),
+  z1_s integer CHECK (z1_s >= 0),
+  z2_s integer CHECK (z2_s >= 0),
+  z3_s integer CHECK (z3_s >= 0),
+  z4_s integer CHECK (z4_s >= 0),
+  z5_s integer CHECK (z5_s >= 0),
+  pain boolean NOT NULL DEFAULT false,
+  pain_zone text CHECK (char_length(pain_zone) <= 80),
+  pain_note text CHECK (char_length(pain_note) <= 2000),
+  note text CHECK (char_length(note) <= 2000),
+  created_by uuid REFERENCES accounts(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT runs_hr_order CHECK (max_hr >= avg_hr),
+  CONSTRAINT runs_zones_all_or_none CHECK (num_nulls(z1_s, z2_s, z3_s, z4_s, z5_s) IN (0, 5)),
+  CONSTRAINT runs_zones_within_duration CHECK (z1_s + z2_s + z3_s + z4_s + z5_s <= duration_s + 60)
+);
+
+CREATE INDEX IF NOT EXISTS runs_athlete_date_idx ON runs (athlete_id, date);
+
+ALTER TABLE runs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE runs FORCE ROW LEVEL SECURITY;
+
+-- La app conecta con BYPASSRLS: la barrera real es canSeeAthlete en cada ruta de app/api/runs.
+DROP POLICY IF EXISTS runs_all ON runs;
+CREATE POLICY runs_all ON runs
+  USING (app_is_admin() OR athlete_id = app_athlete_id())
+  WITH CHECK (app_is_admin() OR athlete_id = app_athlete_id());

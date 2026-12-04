@@ -9,8 +9,11 @@ import { Analisis, type AnalysisView } from "./analisis";
 import { NutritionPane } from "./nutrition-pane";
 import { SessionList, withoutSauna } from "./session-list";
 import { DeviceCard, IntegrationAdminChip } from "./device-card";
+import { RunLog } from "./run-log";
+import { RunAnalysis } from "./run-analysis";
+import type { AnalysisInput } from "@/lib/run-analysis";
 import { hasSauna, PlanCalendar, SAUNA_SVG, type CalendarView } from "@/app/components/plan-calendar";
-import { AthleteProfileForm, NutSheet, ageFrom } from "@/app/nutricion/[athleteId]/athlete-profile-form";
+import { AthleteProfileForm, NutSheet, ageFrom, zoneRange } from "@/app/nutricion/[athleteId]/athlete-profile-form";
 
 type Pane = "train" | "food" | "log" | "stats";
 
@@ -91,6 +94,16 @@ export type AdminProfile = {
   weightKg: number | null;
   allergies: string[];
   intolerances: string[];
+  hrMax: number | null;
+  hrZones: number[];
+};
+
+/** Ficha física del deportista running sobre sí mismo: sin la parte de dieta ni las zonas. */
+export type BodyProfile = {
+  birthDate: string | null;
+  heightCm: number | null;
+  weightKg: number | null;
+  hrMax: number | null;
 };
 
 /** 72.5 → «72,5» (sin depender del ICU del servidor). */
@@ -124,17 +137,31 @@ function ProfileFact({ label, value, unit, wide }: { label: string; value: strin
   );
 }
 
-/** Perfil físico del deportista en la cabecera del admin: cifras + alergias, y «Editar» abre la ficha. */
-function AdminProfileCard({ athleteId, profile }: { athleteId: string; profile: AdminProfile }) {
+/**
+ * Perfil físico en la cabecera: cifras en baldosas y «Editar» abre la ficha en un sheet.
+ * Admin: + alergias/intolerancias y, en running, FC máx y zonas. Deportista running (`self`): edad, altura,
+ * peso y FC máx; sin dieta ni zonas.
+ */
+function ProfileCard({
+  athleteId,
+  running,
+  ...rest
+}: { athleteId: string; running: boolean } & ({ self?: false; profile: AdminProfile } | { self: true; profile: BodyProfile })) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const profile = rest.profile;
+  const admin = rest.self ? null : rest.profile;
   const age = ageFrom(profile.birthDate);
-  const empty = profile.birthDate === null && profile.heightCm === null && profile.weightKg === null;
-  const diet = [
-    { key: "allergies", title: "Alergias", tone: "danger", items: profile.allergies },
-    { key: "intolerances", title: "Intolerancias", tone: "warn", items: profile.intolerances }
-  ].filter((g) => g.items.length > 0);
+  const empty =
+    profile.birthDate === null && profile.heightCm === null && profile.weightKg === null && (!running || profile.hrMax === null);
+  const diet = admin
+    ? [
+        { key: "allergies", title: "Alergias", tone: "danger", items: admin.allergies },
+        { key: "intolerances", title: "Intolerancias", tone: "warn", items: admin.intolerances }
+      ].filter((g) => g.items.length > 0)
+    : [];
+  const zones = admin && running ? admin.hrZones : null;
 
   return (
     <div className="adm-fis" role="group" aria-labelledby="adm-fis-title">
@@ -156,9 +183,37 @@ function AdminProfileCard({ athleteId, profile }: { athleteId: string; profile: 
         <ProfileFact label="Edad" value={age !== null ? String(age) : null} unit="años" />
         <ProfileFact label="Altura" value={profile.heightCm !== null ? decimalEs(profile.heightCm) : null} unit="cm" />
         <ProfileFact label="Peso" value={profile.weightKg !== null ? decimalEs(profile.weightKg) : null} unit="kg" />
-        <ProfileFact label="Nacimiento" value={profile.birthDate ? birthShort(profile.birthDate) : null} wide />
+        {running ? (
+          <ProfileFact label="FC máx" value={profile.hrMax !== null ? String(profile.hrMax) : null} unit="lpm" />
+        ) : (
+          <ProfileFact label="Nacimiento" value={profile.birthDate ? birthShort(profile.birthDate) : null} wide />
+        )}
       </dl>
-      {empty ? <p className="adm-fis-hint">Sin datos físicos. Con nacimiento, altura y peso se calculan los objetivos del día.</p> : null}
+      {empty ? (
+        <p className="adm-fis-hint">
+          {rest.self
+            ? "Sin datos todavía. Añade tu nacimiento, altura, peso y FC máxima: con ella se calculan tus zonas."
+            : running
+              ? "Sin datos físicos. Con la FC máx se calculan las zonas; con nacimiento, altura y peso, los objetivos del día."
+              : "Sin datos físicos. Con nacimiento, altura y peso se calculan los objetivos del día."}
+        </p>
+      ) : null}
+      {zones ? (
+        <dl className="adm-fis-diet">
+          <div className="adm-fis-diet-row">
+            <dt>Zonas FC</dt>
+            <dd>
+              <ul className="adm-fis-chips" aria-label={profile.hrMax === null ? "Zonas en % de la FC máx" : "Zonas en latidos por minuto"}>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <li key={i} className="adm-fis-chip adm-fis-chip--zone">
+                    <span className="adm-fis-chip-key">Z{i + 1}</span> {zoneRange(zones, i, profile.hrMax)}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      ) : null}
       {diet.length ? (
         <dl className="adm-fis-diet">
           {diet.map((g) => (
@@ -177,9 +232,11 @@ function AdminProfileCard({ athleteId, profile }: { athleteId: string; profile: 
           ))}
         </dl>
       ) : null}
-      <NutSheet open={open} title="Perfil del deportista" onRequestClose={close} grouped>
+      <NutSheet open={open} title={rest.self ? "Tu perfil físico" : "Perfil del deportista"} onRequestClose={close} grouped>
         <AthleteProfileForm
           athleteId={athleteId}
+          mode={rest.self ? "body" : "full"}
+          heart={!rest.self && running}
           onSaved={() => {
             close();
             router.refresh();
@@ -206,8 +263,16 @@ type Props = {
   adminIntegration: IntegrationInfo | null;
   /** Solo admin: ficha física editable en la cabecera. */
   adminProfile?: AdminProfile | null;
+  /** Solo el propio deportista running: su ficha física + FC máx (sin dieta). */
+  selfProfile?: BodyProfile | null;
+  /** Tiene algún plato en cualquier día (sin ninguno, Nutrición del jugador es un vacío). */
+  hasMeals?: boolean;
   callbackDevice?: string | null;
   callbackMsg?: string | null;
+  /** Solo running: FC máx y zonas para el registro de carreras (rangos en lpm). */
+  runHeart?: { hrMax: number | null; hrZones: number[] | null } | null;
+  /** Solo admin + running: carreras y diarios de 210 d para el análisis de carreras. */
+  runAnalysis?: AnalysisInput | null;
 };
 
 function emptyDiary(athleteId: string, date: string): Diary {
@@ -245,8 +310,12 @@ export function HomeClient({
   polarConfigured,
   adminIntegration,
   adminProfile,
+  selfProfile,
+  hasMeals = true,
   callbackDevice,
-  callbackMsg
+  callbackMsg,
+  runHeart,
+  runAnalysis
 }: Props) {
   const [planRows, setPlanRows] = useState(plans);
   const byDate = useMemo(() => Object.fromEntries(planRows.map((p) => [p.date, p])), [planRows]);
@@ -528,6 +597,34 @@ export function HomeClient({
     </div>
   );
 
+  const runLog = running ? (
+    <RunLog
+      athleteId={athlete.id}
+      date={center}
+      today={today}
+      diary={dayDiary.date === center ? dayDiary : null}
+      onDiarySaved={setDayDiary}
+      polarConnected={polarConnected}
+      deviceCaps={deviceCaps}
+      hrMax={runHeart?.hrMax ?? null}
+      hrZones={runHeart?.hrZones ?? null}
+      device={
+        isAdmin ? null : (
+          <DeviceCard
+            athleteId={athlete.id}
+            centerDate={center}
+            integration={polarIntegration}
+            configured={polarConfigured}
+            onIntegrationChange={setPolarIntegration}
+            onDiarySynced={(d) => setDayDiary(d as Diary)}
+            callbackDevice={callbackDevice}
+            callbackMsg={callbackMsg}
+          />
+        )
+      }
+    />
+  ) : null;
+
   const nutrition = (
     <NutritionPane
       athleteId={athlete.id}
@@ -535,6 +632,7 @@ export function HomeClient({
       initialSupplements={athlete.supplements}
       canEdit={isAdmin}
       menuDate={center}
+      hasMenu={isAdmin || hasMeals}
     />
   );
 
@@ -547,16 +645,24 @@ export function HomeClient({
   const saunaQty = saunaBlock && saunaBlock.kind === "protocol" ? saunaBlock.qty : null;
   const matchCrest = plan?.matchOpponent ? crests[plan.matchOpponent] : null;
   const planTitle = plan?.title && plan.title !== plan.mdTag ? plan.title : null;
+  // Running: «Registro» (recuperación + carreras) sustituye al bloque «Sesión»; el admin también lo ve.
   const tabs: { id: Pane; label: string }[] = isAdmin
-    ? [
-        { id: "train", label: "Entrenamiento" },
-        { id: "food", label: "Nutrición" },
-        { id: "stats", label: "Análisis" }
-      ]
+    ? running
+      ? [
+          { id: "train", label: "Entrenamiento" },
+          { id: "log", label: "Registro" },
+          { id: "food", label: "Nutrición" },
+          { id: "stats", label: "Análisis" }
+        ]
+      : [
+          { id: "train", label: "Entrenamiento" },
+          { id: "food", label: "Nutrición" },
+          { id: "stats", label: "Análisis" }
+        ]
     : [
         { id: "train", label: "Entreno" },
         { id: "food", label: "Nutrición" },
-        { id: "log", label: "Diario" }
+        { id: "log", label: running ? "Registro" : "Diario" }
       ];
 
   function openPane(id: Pane) {
@@ -611,7 +717,8 @@ export function HomeClient({
             Recup.
           </span>
         </div>
-        {isAdmin && adminProfile ? <AdminProfileCard athleteId={athlete.id} profile={adminProfile} /> : null}
+        {isAdmin && adminProfile ? <ProfileCard athleteId={athlete.id} running={running} profile={adminProfile} /> : null}
+        {!isAdmin && running && selfProfile ? <ProfileCard athleteId={athlete.id} running self profile={selfProfile} /> : null}
       </section>
       {photoMsg ? <p className={photoMsg.includes("400") || photoMsg.includes("válida") ? "error" : "ok"}>{photoMsg}</p> : null}
 
@@ -694,19 +801,34 @@ export function HomeClient({
                 <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
                 <path d="M3.5 9.5h17M8 3v4M16 3v4M9.5 15h5" />
               </svg>
-              <strong>Día sin sesión</strong>
-              <span>
-                {plan?.matchOpponent
-                  ? "Día de partido: no hay bloques de trabajo asignados."
-                  : "No hay entrenamiento asignado para este día. Elige otro día en el calendario."}
-              </span>
+              {planRows.length === 0 ? (
+                <>
+                  <strong>{isAdmin ? "Sin entrenamientos asignados" : "Aún no tienes entrenamientos asignados"}</strong>
+                  <span>
+                    {isAdmin
+                      ? "Este deportista no tiene ningún día planificado todavía."
+                      : "Cuando tengas sesiones, las verás aquí y marcadas en el calendario."}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <strong>Día sin sesión</strong>
+                  <span>
+                    {plan?.matchOpponent
+                      ? "Día de partido: no hay bloques de trabajo asignados."
+                      : "No hay entrenamiento asignado para este día. Elige otro día en el calendario."}
+                  </span>
+                </>
+              )}
             </section>
           )
         ) : null}
         {pane === "food" ? nutrition : null}
-        {pane === "log" && !isAdmin ? diaryForm : null}
+        {pane === "log" && running ? runLog : null}
+        {pane === "log" && !running && !isAdmin ? diaryForm : null}
         {pane === "stats" && isAdmin && history ? (
           <section className="dash-pane">
+            {running && runAnalysis ? <RunAnalysis input={runAnalysis} today={historyTo} /> : null}
             <Analisis
               diaries={history}
               dataFrom={historyFrom}

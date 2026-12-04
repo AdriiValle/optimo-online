@@ -33,7 +33,46 @@ type Profile = {
   showNumbers?: boolean;
   dietGoal?: string | null;
   targetOverrides?: TargetOverrides | null;
+  hrMax?: number | null;
+  hrZones?: number[];
 };
+
+const DEFAULT_ZONES = [60, 70, 80, 90];
+const ZONE_FIELDS = [0, 1, 2, 3] as const;
+
+/** % de la FC máx → lpm (redondeado), o null sin FC máx. */
+export function bpmAt(hrMax: number | null, pct: number) {
+  return hrMax == null ? null : Math.round((hrMax * pct) / 100);
+}
+
+/** Texto de la zona `i` (0–4) con sus límites: «≤ 114 lpm», «115–133 lpm», «> 171 lpm» (o en % sin FC máx). */
+export function zoneRange(zones: number[], i: number, hrMax: number | null) {
+  const lo = i === 0 ? null : zones[i - 1];
+  const hi = i === 4 ? null : zones[i];
+  if (hrMax == null) {
+    if (lo == null) return `≤ ${hi} %`;
+    if (hi == null) return `> ${lo} %`;
+    return `${lo}–${hi} %`;
+  }
+  const loBpm = lo == null ? null : (bpmAt(hrMax, lo) as number);
+  const hiBpm = hi == null ? null : (bpmAt(hrMax, hi) as number);
+  if (loBpm == null) return `≤ ${hiBpm} lpm`;
+  if (hiBpm == null) return `> ${loBpm} lpm`;
+  return `${loBpm + 1}–${hiBpm} lpm`;
+}
+
+function toInt(v: string): number | null | undefined {
+  const t = v.trim();
+  if (!t) return null;
+  return /^\d+$/.test(t) ? Number(t) : undefined;
+}
+
+/** Mensaje si los 4 límites no son enteros 40–100 estrictamente ascendentes (= CHECK de la BD), o null. */
+function zoneError(z: (number | null | undefined)[]) {
+  if (z.some((v) => v == null || v < 40 || v > 100)) return "Cada límite es un número entero entre 40 y 100.";
+  if (z.some((v, i) => i > 0 && (v as number) <= (z[i - 1] as number))) return "Cada límite tiene que ser mayor que el anterior.";
+  return null;
+}
 
 /** Edad en años cumplidos a partir de `YYYY-MM-DD`. */
 export function ageFrom(birthDate: string | null): number | null {
@@ -54,19 +93,27 @@ function toNum(v: string): number | null | undefined {
 }
 
 /**
- * Ficha del deportista. La editan admins y la nutricionista asignada.
+ * Ficha del deportista. La editan admins, la nutricionista asignada y (en `mode="body"`) el propio deportista.
  * Básica (sheet del menú): nacimiento, altura y peso. `extended` (pestaña Perfil): además alergias,
  * intolerancias, meta, «mostrar números al jugador» y objetivos propios; todo se guarda de una vez.
+ * `mode="body"` (deportista running): solo nacimiento, altura, peso y FC máx. `heart` (admin, running):
+ * además FC máx y los límites de las 5 zonas con su rango en lpm.
  */
 export function AthleteProfileForm({
   athleteId,
   onSaved,
-  extended = false
+  extended = false,
+  mode = "full",
+  heart = false
 }: {
   athleteId: string;
   onSaved: () => void;
   extended?: boolean;
+  mode?: "full" | "body";
+  heart?: boolean;
 }) {
+  const withHrMax = mode === "body" || heart;
+  const withZones = mode === "full" && heart;
   const uid = useId();
   const [loaded, setLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -78,6 +125,8 @@ export function AthleteProfileForm({
   const [showNumbers, setShowNumbers] = useState(false);
   const [dietGoal, setDietGoal] = useState("");
   const [targets, setTargets] = useState<OverrideDraft>(() => draftFromOverrides(null));
+  const [hrMax, setHrMax] = useState("");
+  const [zones, setZones] = useState<string[]>(() => DEFAULT_ZONES.map(String));
   /** Sube al cargar: monta de nuevo los campos con estado propio (meta «Otra…»). */
   const [rev, setRev] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -107,6 +156,8 @@ export function AthleteProfileForm({
       setShowNumbers(p?.showNumbers ?? false);
       setDietGoal(p?.dietGoal ?? "");
       setTargets(draftFromOverrides(p?.targetOverrides ?? null));
+      setHrMax(p?.hrMax != null ? String(p.hrMax) : "");
+      setZones((p?.hrZones?.length === 4 ? p.hrZones : DEFAULT_ZONES).map(String));
       setRev((n) => n + 1);
       setLoaded(true);
     })();
@@ -121,6 +172,16 @@ export function AthleteProfileForm({
     const weightKg = toNum(weight);
     if (heightCm === undefined || weightKg === undefined) {
       setMsg({ ok: false, text: "Altura o peso no válidos." });
+      return;
+    }
+    const hrMaxNum = toInt(hrMax);
+    if (withHrMax && (hrMaxNum === undefined || (hrMaxNum !== null && (hrMaxNum < 120 || hrMaxNum > 230)))) {
+      setMsg({ ok: false, text: "La FC máxima va entre 120 y 230 lpm." });
+      return;
+    }
+    const zoneNums = zones.map(toInt);
+    if (withZones && zoneError(zoneNums)) {
+      setMsg({ ok: false, text: "Revisa los límites de zona." });
       return;
     }
     const targetOverrides = extended ? overridesFromDraft(targets) : null;
@@ -141,7 +202,13 @@ export function AthleteProfileForm({
           dietGoal: dietGoal.trim() || null,
           targetOverrides
         }
-      : { birthDate: birth || null, heightCm, weightKg };
+      : {
+          birthDate: birth || null,
+          heightCm,
+          weightKg,
+          ...(withHrMax ? { hrMax: hrMaxNum } : {}),
+          ...(withZones ? { hrZones: zoneNums } : {})
+        };
     const res = await fetch(`/api/athletes/${athleteId}/profile`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -187,6 +254,12 @@ export function AthleteProfileForm({
   // Validación en línea: solo lo que el servidor no puede interpretar (texto que no es número).
   const heightBad = toNum(height) === undefined;
   const weightBad = toNum(weight) === undefined;
+  const hrMaxParsed = toInt(hrMax);
+  const hrMaxBad = hrMaxParsed === undefined || (hrMaxParsed !== null && (hrMaxParsed < 120 || hrMaxParsed > 230));
+  const hrMaxOk = hrMaxBad ? null : (hrMaxParsed ?? null);
+  const zoneNums = zones.map(toInt);
+  const zonesBad = withZones ? zoneError(zoneNums) : null;
+  const zonesForRange = zonesBad ? null : (zoneNums as number[]);
   const ids = {
     group: `${uid}-group`,
     help: `${uid}-help`,
@@ -195,6 +268,12 @@ export function AthleteProfileForm({
     weight: `${uid}-weight`,
     hErr: `${uid}-height-err`,
     wErr: `${uid}-weight-err`,
+    hr: `${uid}-hr`,
+    hrErr: `${uid}-hr-err`,
+    hrHelp: `${uid}-hr-help`,
+    zones: `${uid}-zones`,
+    zErr: `${uid}-zones-err`,
+    zHelp: `${uid}-zones-help`,
     msg: `${uid}-msg`
   };
 
@@ -279,8 +358,97 @@ export function AthleteProfileForm({
         </p>
       ) : null}
       <p className="list-group-footer" id={ids.help}>
-        Altura entre 100 y 250 cm y peso entre 25 y 250 kg. Con estos datos se calculan los objetivos del día.
+        {mode === "body"
+          ? "Altura entre 100 y 250 cm y peso entre 25 y 250 kg."
+          : "Altura entre 100 y 250 cm y peso entre 25 y 250 kg. Con estos datos se calculan los objetivos del día."}
       </p>
+      {withHrMax ? (
+        <section className="nut-prof-group" aria-labelledby={ids.hr}>
+          <h3 className="list-group-title" id={ids.hr}>
+            Frecuencia cardiaca
+          </h3>
+          <ul className="list-group">
+            <li>
+              <label className="list-row nut-field-row" htmlFor={`${ids.hr}-max`}>
+                <span className="nut-field-label">FC máxima</span>
+                <input
+                  id={`${ids.hr}-max`}
+                  className="nut-field-input"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={hrMax}
+                  placeholder="190"
+                  disabled={busy}
+                  aria-invalid={hrMaxBad || undefined}
+                  aria-describedby={hrMaxBad ? `${ids.hrErr} ${ids.hrHelp}` : ids.hrHelp}
+                  onChange={(e) => setHrMax(e.target.value)}
+                />
+                <span className="nut-field-unit" aria-hidden="true">
+                  lpm
+                </span>
+              </label>
+            </li>
+            {withZones
+              ? ZONE_FIELDS.map((i) => (
+                  <li key={i}>
+                    <label className="list-row nut-field-row" htmlFor={`${ids.zones}-${i}`}>
+                      <span className="nut-field-label">
+                        Límite Z{i + 1}
+                        <span className="list-row-sub">
+                          {zonesForRange ? zoneRange(zonesForRange, i, hrMaxOk) : `Hasta este % de la FC máx`}
+                        </span>
+                      </span>
+                      <input
+                        id={`${ids.zones}-${i}`}
+                        className="nut-field-input"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={zones[i]}
+                        disabled={busy}
+                        aria-invalid={zonesBad ? true : undefined}
+                        aria-describedby={zonesBad ? `${ids.zErr} ${ids.zHelp}` : ids.zHelp}
+                        onChange={(e) => setZones((z) => z.map((v, j) => (j === i ? e.target.value : v)))}
+                      />
+                      <span className="nut-field-unit" aria-hidden="true">
+                        %
+                      </span>
+                    </label>
+                  </li>
+                ))
+              : null}
+            {withZones ? (
+              <li>
+                <div className="list-row nut-field-row nut-field-row--static">
+                  <span className="nut-field-label">Z5</span>
+                  <span className="nut-field-value">{zonesForRange ? zoneRange(zonesForRange, 4, hrMaxOk) : "—"}</span>
+                </div>
+              </li>
+            ) : null}
+          </ul>
+          {hrMaxBad ? (
+            <p className="field-error nut-prof-error" id={ids.hrErr}>
+              Escribe la FC máxima en latidos por minuto, entre 120 y 230.
+            </p>
+          ) : null}
+          {zonesBad ? (
+            <p className="field-error nut-prof-error" id={ids.zErr}>
+              {zonesBad}
+            </p>
+          ) : null}
+          <p className="list-group-footer" id={ids.hrHelp}>
+            {mode === "body"
+              ? "Tu pulso más alto en un esfuerzo máximo. Con ella se calculan tus zonas de entrenamiento."
+              : "Entre 120 y 230 lpm. Las zonas se calculan sobre este valor."}
+          </p>
+          {withZones ? (
+            <p className="list-group-footer" id={ids.zHelp}>
+              Límite superior de Z1 a Z4 en % de la FC máx, de menor a mayor (40–100). Z5 es lo que queda por encima.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
       {extended ? (
         <>
           <DietGoalField key={`goal-${rev}`} value={dietGoal} onChange={setDietGoal} disabled={busy} />
