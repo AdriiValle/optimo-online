@@ -68,3 +68,7 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
 - 2026-12-03: Francisco Gago (running): carreras en tabla nueva `runs` (varias por día, tiempo en Z1–Z5, RPE obligatorio) y recuperación en `diaries` (+ `hrv_score`, `ans_balance`, `sleep_rating`, `pain`, `pain_zone`); zonas = 5 por % de FC máx (`athletes.hr_max`, `hr_zones` solo admin).
   Carga = sRPE con ACWR 7/28 copiada de Control de Carga (pádel); la ACWR no entra en el estado hasta 28 d de historial y la línea base HRV pide ≥ 7 valores, para no dar «En equilibrio» sin datos.
   La app conecta con BYPASSRLS: la barrera real es `canSeeAthlete` sobre la fila guardada en cada ruta (probado con 404). Backup antes de migrar prod: rama Neon `backup-pre-gago-2026-12-03`.
+
+- 2026-12-08 · Día que Visus no entrena: override `libre` (sauna aparte vía SAUNA_DAYS) y su rutina se mueve con `md-movido` + `sourceMd`.
+  `sinCampo: true` cuando se traslada una rutina tal cual, para no colar el campo del día destino.
+  Por qué: Adrián pidió mover «la rutina del lunes» sin más; el MD-3 del 9 traía reloj de arena.
