@@ -336,7 +336,8 @@ function buildOverridePlan(
   }
   if (o.kind === "md-movido") {
     const src = o.sourceMd ?? o.mdTag;
-    const fm = { ...fieldMap, [iso]: true as const };
+    const fm: Record<string, true> = { ...fieldMap, [iso]: true };
+    if (o.sinCampo) delete fm[iso];
     const sm = { ...strengthMap };
     delete sm[iso];
     return {

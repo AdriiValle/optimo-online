@@ -450,7 +450,7 @@ export const POSTERIOR_FUERZA_V2_DESDE = "2026-12-04";
 
 export type DayOverrideKind = "libre" | "vacaciones" | "pretemporada" | "pendiente" | "club" | "recovery-club" | "amistoso" | "anterior-v2" | "md-movido" | "isquio-sled" | "activacion-general" | "posterior-v2";
 
-export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOverrideKind; note?: string; venue?: "casa" | "fuera"; sourceMd?: string; rival?: string }> = {
+export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOverrideKind; note?: string; venue?: "casa" | "fuera"; sourceMd?: string; rival?: string; sinCampo?: boolean }> = {
   "2026-11-08": { mdTag: "MD+1", kind: "recovery-club", note: "Recovery con el club. Sin trabajo Óptimo." },
   "2026-11-09": { mdTag: "MD+2", kind: "libre", note: "Día libre." },
   "2026-11-10": { mdTag: "MD-4", kind: "libre", note: "Día libre." },
@@ -471,7 +471,10 @@ export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOver
   // 3-dic: no entrenó (muy cansado del día anterior) → día en blanco; su sesión (cadena posterior + trineo) pasa al 4-dic.
   // El sábado 5 no juega, así que el MD-1 admite carga.
   "2026-12-03": { mdTag: "MD-2", kind: "libre", note: "Hoy descanso: la sesión pasa a mañana." },
-  "2026-12-04": { mdTag: "MD-1", kind: "posterior-v2", note: "Sesión movida del jueves 3." }
+  "2026-12-04": { mdTag: "MD-1", kind: "posterior-v2", note: "Sesión movida del jueves 3." },
+  // 7-dic: no entrenó, solo sauna → día en blanco; su rutina del MD+2 (plano frontal) pasa al miércoles 9, con sauna.
+  "2026-12-07": { mdTag: "MD+2", kind: "libre", note: "Hoy solo sauna: la sesión pasa al miércoles 9." },
+  "2026-12-09": { mdTag: "MD-3", kind: "md-movido", sourceMd: "MD+2", sinCampo: true }
 };
 
 // Vacaciones del club: del día después del partido del 12-dic al 4-ene (ambos incluidos). Más trabajo Óptimo;
@@ -539,6 +542,8 @@ export const DAY_TINT_OVERRIDES: Record<string, string | null> = {
   "2026-11-24": null, // día libre: etiqueta MD+2 pero sin color (blanco)
   "2026-12-03": null, // no entrenó: etiqueta MD-2 pero sin color (blanco)
   "2026-12-04": "load-md-minus2", // MD-1 con la sesión del MD-2 (no juega el sábado)
+  "2026-12-07": null, // no entrenó (solo sauna): etiqueta MD+2 pero sin color (blanco)
+  "2026-12-09": "load-md-plus2", // MD-3 con la sesión del MD+2 movida del lunes 7
   "2026-11-12": "load-md-plus2",
   "2026-11-13": "load-md-minus2"
 };
