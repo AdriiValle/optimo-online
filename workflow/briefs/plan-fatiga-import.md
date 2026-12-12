@@ -1,5 +1,5 @@
 # Plan: mapa de músculos fatigados e importar historial de Strong y Hevy
-Escrito: 2026-12-12 · estado: en curso 2026-12-12 (los 6 pasos terminados y probados; falta el visto bueno de Adrián para el commit) · revisión: `from-opus-fatiga-visto-bueno.md`
+Escrito: 2026-12-12 · estado: en curso 2026-12-12 (código en `dev`, commit eab8319, visto bueno de Adrián; falta publicar) · revisión: `from-opus-fatiga-visto-bueno.md`
 
 Cajón: app. Difícil (base de datos, subida de archivos, UI de deportista y entrenador). Master: chat del 12-dic.
 Origen: reel de openGym (ficha 13 de `ig-guardados/notas-brutas-2026-12-10.md`). Adrián pidió hacerlo ya.
@@ -86,4 +86,15 @@ Muestras: `C:\Users\SISTELIN\AppData\Local\Temp\claude\s\225691566126\scratchpad
 
 ## Al subir (cuando Adrián dé el OK, no antes)
 
-1. Rama Neon de respaldo. 2. `npm run db:migrate` en producción. 3. Merge `dev` → `main`. 4. Borrar la rama `prueba-entrenos`.
+Desde la carpeta del repo, en este orden. Si un paso falla, no se sigue.
+
+1. Respaldo: `neonctl branches create --project-id noisy-meadow-03777185 --parent main --name backup-pre-entrenos --no-compute --no-secrets`.
+2. Migrar producción: `npm run db:migrate` (sin `:prueba`; usa `.env.local`). Tiene que acabar en `migrate ok`. Solo añade `workouts` y `workout_sets`. Va antes que el código; si se hiciera al revés, la ficha abre igual pero sin la tarjeta.
+3. Publicar: `git switch main`, `git pull --ff-only`, `git merge --no-ff dev`, `git push origin main`, `git switch dev`. Un solo despliegue; no se sube `dev` para no lanzar otro.
+4. Comprobar en app.optimosport.com: despliegue READY, `/login` abre, la ficha de un deportista enseña «Músculos hoy» y «Historial de entrenos» abre. Sin importar nada de prueba en cuentas reales.
+5. A los días, si va bien: borrar las ramas Neon `backup-pre-entrenos` y `prueba-entrenos`.
+
+Volver atrás:
+- La app: `vercel rollback` (vuelve a la versión anterior en segundos, sin compilar) y después `git revert -m 1 <mezcla>` en `main`. Tras un rollback, Vercel no publica solo los siguientes push hasta hacer `vercel promote`.
+- La base: no hay que tocarla, la versión anterior no usa esas tablas. Solo si se quieren quitar: `db/rollback/2026-12-12-entrenos.sql`, que borra los entrenos importados.
+- Último recurso: `neonctl branches restore main backup-pre-entrenos --project-id noisy-meadow-03777185`. Pierde todo lo que se haya guardado desde el respaldo.
