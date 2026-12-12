@@ -1,0 +1,17 @@
+Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE
+2026-03-02 18:51:52,"Pierna",1h 5m,"Squat (Barbell)",W,40.0,8,0,0,"","",
+2026-03-02 18:51:52,"Pierna",1h 5m,"Squat (Barbell)",1,80.5,5,0,0,,,8
+2026-03-02 18:51:52,"Pierna",1h 5m,"Squat (Barbell)",Rest Timer,0,0,0,120,,,
+2026-03-02 18:51:52,"Pierna",1h 5m,"Squat (Barbell)",2,80.5,5,0,0,,,8.5
+2026-03-02 18:51:52,"Pierna",1h 5m,"Squat (Barbell)",D,60.0,10,0,0,,,
+2026-03-02 18:51:52,"Pierna",1h 5m,"Squat (Barbell)",Note,0,0,0,0,"Rodilla bien",,
+2026-03-02 18:51:52,"Pierna",1h 5m,"Romanian Deadlift (Barbell)",1,70.0,8,0,0,"Agarre mixto, sin correas","Buen día.
+Mucho calor, ""sauna"" después",
+2026-03-02 18:51:52,"Pierna",1h 5m,"Romanian Deadlift (Barbell)",F,70.0,11,0,0,,,12
+2026-03-04 07:30:05,"Torso",45min,"Bench Press (Barbell)",1,60.0,8,0,0,,,7
+2026-03-04 07:30:59,"Torso",45min,"Bench Press (Barbell)",2,60.0,8,0,0,,,
+2026-03-04 07:30:05,"Torso",45min,"Mi ejercicio raro",1,10.0,12,0,0,,,
+2026-02-30 10:00:00,"Fantasma",30m,"Squat (Barbell)",1,50.0,5,0,0,,,
+2026-03-06 09:15:00,"Corta",30m,"Squat (Barbell)",1
+2026-03-06 09:15:00,"=HYPERLINK(""http://x"")",30m,"=1+1",1,20.0,5,0,0,,,
+2026-03-07 08:00:00,"Cardio",40m,"Running",1,0,0,5.5,1800,,,

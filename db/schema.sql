@@ -874,3 +874,65 @@ DROP POLICY IF EXISTS runs_all ON runs;
 CREATE POLICY runs_all ON runs
   USING (app_is_admin() OR athlete_id = app_athlete_id())
   WITH CHECK (app_is_admin() OR athlete_id = app_athlete_id());
+
+-- ── Entrenos importados de Strong y Hevy (12-dic-2026) ─────────────────────
+-- Rollback: db/rollback/2026-12-12-entrenos.sql.
+-- started_at = hora local del archivo, sin zona, truncada al minuto: es la clave para no duplicar
+-- el mismo entreno aunque llegue por Strong y por Hevy.
+CREATE TABLE IF NOT EXISTS workouts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  athlete_id uuid NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  source text NOT NULL CHECK (source IN ('strong', 'hevy')),
+  started_at timestamp NOT NULL
+    CHECK (started_at = date_trunc('minute', started_at))
+    CHECK (started_at >= '1990-01-01' AND started_at < '2100-01-01'),
+  title text NOT NULL DEFAULT '' CHECK (char_length(title) <= 200),
+  -- Hasta 7 días: entrenos que se quedaron abiertos en el móvil.
+  duration_s integer CHECK (duration_s >= 0 AND duration_s <= 604800),
+  note text CHECK (char_length(note) <= 2000),
+  import_id uuid NOT NULL,
+  created_by uuid REFERENCES accounts(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT workouts_athlete_started_key UNIQUE (athlete_id, started_at),
+  -- Destino de la FK compuesta de workout_sets: una serie no puede colgar de un entreno de otro.
+  CONSTRAINT workouts_id_athlete_key UNIQUE (id, athlete_id)
+);
+
+CREATE INDEX IF NOT EXISTS workouts_import_idx ON workouts (import_id);
+
+CREATE TABLE IF NOT EXISTS workout_sets (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  workout_id uuid NOT NULL,
+  athlete_id uuid NOT NULL REFERENCES athletes(id) ON DELETE CASCADE,
+  position integer NOT NULL CHECK (position >= 0 AND position <= 100000),
+  exercise_name text NOT NULL CHECK (char_length(exercise_name) BETWEEN 1 AND 200),
+  -- Id de lib/training/exercises.json o de un protocolo; nulo = guardado sin músculos.
+  exercise_id text CHECK (char_length(exercise_id) BETWEEN 1 AND 100),
+  set_type text NOT NULL DEFAULT 'normal' CHECK (set_type IN ('normal', 'warmup', 'dropset', 'failure')),
+  -- Negativo posible: ejercicios asistidos.
+  weight_kg numeric(7,2) CHECK (weight_kg BETWEEN -500 AND 2000),
+  reps integer CHECK (reps BETWEEN 0 AND 1000),
+  rpe numeric(3,1) CHECK (rpe BETWEEN 1 AND 10),
+  distance_m numeric(9,2) CHECK (distance_m >= 0 AND distance_m <= 1000000),
+  duration_s integer CHECK (duration_s >= 0 AND duration_s <= 86400),
+  CONSTRAINT workout_sets_workout_fk FOREIGN KEY (workout_id, athlete_id)
+    REFERENCES workouts (id, athlete_id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS workout_sets_workout_idx ON workout_sets (workout_id);
+
+ALTER TABLE workouts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE workouts FORCE ROW LEVEL SECURITY;
+ALTER TABLE workout_sets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE workout_sets FORCE ROW LEVEL SECURITY;
+
+-- La app conecta con BYPASSRLS: la barrera real es canSeeAthlete en cada ruta de app/api/athletes/[id]/workouts.
+DROP POLICY IF EXISTS workouts_all ON workouts;
+CREATE POLICY workouts_all ON workouts
+  USING (app_is_admin() OR athlete_id = app_athlete_id())
+  WITH CHECK (app_is_admin() OR athlete_id = app_athlete_id());
+
+DROP POLICY IF EXISTS workout_sets_all ON workout_sets;
+CREATE POLICY workout_sets_all ON workout_sets
+  USING (app_is_admin() OR athlete_id = app_athlete_id())
+  WITH CHECK (app_is_admin() OR athlete_id = app_athlete_id());

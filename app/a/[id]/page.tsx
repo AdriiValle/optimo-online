@@ -11,7 +11,10 @@ import { BrandHeader } from "@/app/components/brand-header";
 import { HeaderBackButton } from "@/app/components/header-back-button";
 import { runsBetween } from "@/lib/runs";
 import type { AnalysisInput } from "@/lib/run-analysis";
+import { loadFatigueInput } from "@/lib/training/load-queries";
+import { computeFatigue } from "@/lib/training/fatigue";
 import { HomeClient } from "./home-client";
+import { muscleMapParts } from "./muscle-map";
 
 export default async function AthleteHome({
   params,
@@ -36,11 +39,13 @@ export default async function AthleteHome({
 
   // Lecturas independientes en paralelo, cada una en su tx (dentro de una misma tx se serializan).
   const ctx = rlsFrom(user);
-  const [home, history, adminIntegration, profile] = await Promise.all([
+  const [home, history, adminIntegration, profile, fatigueInput] = await Promise.all([
     withRls(ctx, (tx) => athleteHome(tx, id, historyTo)),
     isAdmin ? withRls(ctx, (tx) => diaryHistory(tx, id, historyFrom, historyTo)) : null,
     isAdmin ? withRls(ctx, (tx) => integrationFor(tx, id)) : null,
-    isAdmin ? withRls(ctx, (tx) => athleteProfile(tx, id)) : null
+    isAdmin ? withRls(ctx, (tx) => athleteProfile(tx, id)) : null,
+    // Mapa de músculos: siempre con la fecha de hoy, no la del día elegido en el calendario.
+    loadFatigueInput(ctx, id, historyTo)
   ]);
   if (!home) notFound();
   // El deportista running ve su propia ficha física (sin dieta). Solo running: el resto no hace esta lectura.
@@ -84,6 +89,9 @@ export default async function AthleteHome({
   }
   // Solo los escudos de los rivales de sus planes: el resto del mapa no viaja al cliente.
   const opponents = new Set(home.plans.map((p) => p.matchOpponent).filter(Boolean));
+  const muscleMap = fatigueInput
+    ? muscleMapParts({ fatigue: computeFatigue(fatigueInput), athleteId: id, today: historyTo, isAdmin })
+    : null;
   const crests = Object.fromEntries(Object.entries(planData.crests).filter(([name]) => opponents.has(name)));
 
   return (
@@ -143,6 +151,7 @@ export default async function AthleteHome({
               : null
           }
           runAnalysis={runAnalysis}
+          muscleMap={muscleMap}
           callbackDevice={callbackDevice}
           callbackMsg={callbackMsg}
         />
