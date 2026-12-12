@@ -72,3 +72,9 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
 - 2026-12-08 · Día que Visus no entrena: override `libre` (sauna aparte vía SAUNA_DAYS) y su rutina se mueve con `md-movido` + `sourceMd`.
   `sinCampo: true` cuando se traslada una rutina tal cual, para no colar el campo del día destino.
   Por qué: Adrián pidió mover «la rutina del lunes» sin más; el MD-3 del 9 traía reloj de arena.
+
+- 2026-12-12 · Mapa de músculos: carga = series equivalentes (principal 1, ayuda 0,5) × esfuerzo, con 63 % que queda cada día y 10 días de ventana; 15 series = 100 %. Los músculos viven en los datos del ejercicio (`protocols.json`, `exercises.json`), no en la pantalla.
+  El plan de días pasados cuenta como hecho (la app no guarda si se hizo) y la pantalla lo dice. Un día con entreno importado sustituye a la sesión de gimnasio del plan, no al partido.
+- 2026-12-12 · Importar Strong/Hevy: un entreno es único por deportista y minuto de inicio (`workouts`, hora local sin zona), también entre las dos apps; lo que ya estaba no se toca y cada importación se puede quitar entera.
+  Las fechas van a Postgres como `text[]` con cast en SQL: postgres.js pasa `::timestamp` por `new Date()` y corre la hora.
+- 2026-12-12 · Pruebas con base de datos: solo con los scripts `*:prueba` (`scripts/dev-prueba.ts`), que se niegan a arrancar contra producción; `.env.local` apunta a producción y rellena lo que falte.
