@@ -81,3 +81,6 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
 - 2026-12-12 · Hip thrust con barra y con mancuernas: glúteo principal, isquios de ayuda (plan y catálogo de importar iguales; lo vigila `verify-fatigue`). Los de cuña quedan con los dos principales, porque ahí se buscan más los isquios.
 - 2026-12-13 · Fuera la importación de Strong y Hevy: ningún jugador de Adrián usa esas apps y no quiere mezclarlas con la suya. Queda solo el mapa de músculos, con plan, diario, carreras y partidos.
   Anula las decisiones del 12-dic sobre importar. Lección: antes de construir una función sacada de otra app, confirmar con Adrián que alguien la usaría.
+- 2026-12-13 · Criterio de Adrián: en Óptimo todo es propio. No se importa ni se mezcla con otras apps de entrenamiento. Lo único que se vincula son relojes y pulseras (Polar, Garmin…) para traer entrenamientos, sueño y recuperación; cada conexión nueva, solo si la pide.
+- 2026-12-13 · Fuera el mapa de carga calculada: no aporta al deportista que la app le diga dónde está cargado. El monigote queda opcional en «Molestias» del diario (fútbol y fuerza) para marcar molestia o cargado, y guarda en el mismo texto (`diet_note`), sin cambios en la base. En running no sale: su registro ya pregunta dolor, zona y nota.
+  Anula la decisión del 12-dic sobre el cálculo de carga.
