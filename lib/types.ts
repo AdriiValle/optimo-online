@@ -1,5 +1,3 @@
-import type { ExerciseMuscles } from "./training/muscles";
-
 export type UserRole = "admin" | "athlete" | "nutritionist";
 export type Sport = "football" | "running" | "other";
 export type MatchVenue = "casa" | "fuera";
@@ -29,8 +27,6 @@ export type Protocol = {
   video?: string;
   /** Resumen de ## Descripción (Knowledge), volcado en sync. */
   blurb?: string;
-  /** Qué músculos trabaja (cálculo de fatiga). No se copia a `day_plans.blocks`. */
-  muscles?: ExerciseMuscles;
 };
 
 export type SessionRow =

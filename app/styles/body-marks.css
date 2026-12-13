@@ -1,0 +1,65 @@
+/* Monigote opcional de «Molestias» en el diario (app/a/[id]/molestias-field.tsx). */
+
+/* Un color por tipo, siempre acompañado de la palabra (botones y lista). */
+.bm-molestia { --bm-c: var(--danger); }
+.bm-cargado { --bm-c: var(--warn); }
+
+.diary .bm { margin: 0 0 var(--space-2); }
+.bm-body { display: flex; flex-direction: column; gap: var(--space-3); }
+.bm-body p { margin: 0; }
+/* El grupo tiene 2 px de relleno: así cada botón llega a 44 px. */
+.bm-seg { min-height: calc(var(--tap-min) + 4px); }
+
+/* visible: el área de toque ancha del pie no se corta en el borde. */
+.bm-fig { display: block; width: 100%; max-width: 340px; height: auto; margin-inline: auto; overflow: visible; }
+.bm-base { fill: var(--fill-tertiary); }
+.bm-z {
+  fill: var(--bm-c, var(--fill));
+  stroke: var(--surface);
+  stroke-width: 3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bm-hit { fill: none; stroke: transparent; stroke-width: 72; stroke-linejoin: round; pointer-events: stroke; cursor: pointer; }
+.bm-z:focus { outline: none; }
+.bm-z:focus-visible, .bm-z.is-sel { stroke: var(--accent); stroke-width: 7; }
+
+/* Elegir tipo: pegado abajo para que se vea aunque la figura sea más alta que la pantalla. */
+.bm-pick {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + var(--space-2));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--elev-2);
+}
+.bm-pick-zone { font: var(--t-headline); letter-spacing: var(--ls-headline); }
+.bm-pick-btns { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.bm-btn { min-height: var(--tap-min); gap: var(--space-2); }
+.bm-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--bm-c, var(--accent)); font-weight: 600; }
+
+.bm-hint { color: var(--label-secondary); font: var(--t-footnote); letter-spacing: var(--ls-footnote); }
+
+.bm-list { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.bm-list li { display: flex; align-items: baseline; gap: var(--space-2); }
+.bm-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bm-c);
+  box-shadow: inset 0 0 0 1px var(--separator-soft);
+}
+
+@media (hover: hover) {
+  .bm-z:hover { opacity: 0.75; }
+}
+
+@media (prefers-contrast: more) {
+  .bm-z { stroke: var(--label); stroke-width: 2; }
+  .bm-dot { box-shadow: inset 0 0 0 1px var(--label); }
+  .bm-hint { color: var(--label); }
+}

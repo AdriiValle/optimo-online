@@ -797,7 +797,7 @@
   color: var(--label);
 }
 .an-mol-list li + li { border-top: 1px solid var(--separator); }
-.an-mol-list li span { overflow-wrap: anywhere; }
+.an-mol-list li span { overflow-wrap: anywhere; white-space: pre-line; }
 .an-mol-list time {
   font: var(--t-footnote);
   font-weight: 600;
@@ -850,6 +850,7 @@
   font: var(--t-body);
   letter-spacing: var(--ls-body);
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 .an-day-mol .an-day-none { padding: 0; }
 
