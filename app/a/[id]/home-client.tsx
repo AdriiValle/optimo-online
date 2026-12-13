@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { addDays, dateKey, DOW_FULL, MONTHS_ES, parseDateLocal, todayKey } from "@/lib/dates";
 import type { Athlete, DayPlan, Diary, Injury, IntegrationInfo } from "@/lib/types";
@@ -331,7 +331,8 @@ export function HomeClient({
   const [year, setYear] = useState(seed.getFullYear());
   const [month, setMonth] = useState(seed.getMonth());
   const [center, setCenter] = useState(initial);
-  const [dayDiary, setDayDiary] = useState<Diary>(diary ?? emptyDiary(athlete.id, initial));
+  const [dayDiary, setDayDiary] = useState<Diary>(diary ?? emptyDiary(athlete.id, historyTo));
+  const firstLoad = useRef(true);
   const [photoMsg, setPhotoMsg] = useState<string | null>(null);
   const [diaryMsg, setDiaryMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [diarySaving, setDiarySaving] = useState(false);
@@ -393,8 +394,6 @@ export function HomeClient({
     );
   }
 
-  const serverDate = diary?.date ?? initial;
-
   const analysisDayRecord = useMemo(() => {
     const fromHistory = history?.find((d) => d.date === center);
     if (fromHistory) return fromHistory;
@@ -403,10 +402,11 @@ export function HomeClient({
   }, [history, center, dayDiary, athlete.id]);
 
   useEffect(() => {
-    if (center === serverDate) {
-      setDayDiary(diary ?? emptyDiary(athlete.id, center));
-      return;
-    }
+    // `diary` es el de `historyTo` al abrir la página: solo vale la primera vez. Después se pide siempre,
+    // o al volver a ese día reaparecería lo de antes de guardar.
+    const first = firstLoad.current;
+    firstLoad.current = false;
+    if (first && center === historyTo) return;
     let cancelled = false;
     (async () => {
       const res = await fetch(`/api/diaries?athleteId=${athlete.id}&date=${center}`);
@@ -421,7 +421,7 @@ export function HomeClient({
     return () => {
       cancelled = true;
     };
-  }, [athlete.id, center, diary, serverDate]);
+  }, [athlete.id, center, diary, historyTo]);
 
   function selectDate(iso: string) {
     const d = parseDateLocal(iso);
