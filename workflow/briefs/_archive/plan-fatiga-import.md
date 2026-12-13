@@ -1,5 +1,5 @@
 # Plan: mapa de músculos fatigados e importar historial de Strong y Hevy
-Escrito: 2026-12-12 · estado: en curso 2026-12-12 (código en `dev`, commit eab8319, visto bueno de Adrián; falta publicar) · revisión: `from-opus-fatiga-visto-bueno.md`
+Escrito: 2026-12-12 · estado: hecho 2026-12-13 (publicado en producción, mezcla 23d9f4d) · revisión: `from-opus-fatiga-visto-bueno.md`
 
 Cajón: app. Difícil (base de datos, subida de archivos, UI de deportista y entrenador). Master: chat del 12-dic.
 Origen: reel de openGym (ficha 13 de `ig-guardados/notas-brutas-2026-12-10.md`). Adrián pidió hacerlo ya.
