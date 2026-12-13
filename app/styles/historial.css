@@ -1,0 +1,122 @@
+/* Historial de entrenos e importar de Strong y Hevy (paso 5 de plan-fatiga-import). */
+.hist { display: flex; flex-direction: column; padding-top: var(--space-2); min-width: 0; }
+.hist-title { margin: 0 0 var(--space-2); }
+.hist-who {
+  margin: 0 0 var(--space-6);
+  font: var(--t-subhead);
+  letter-spacing: var(--ls-subhead);
+  color: var(--label-secondary);
+}
+.hist-title:not(:has(+ .hist-who)) { margin-bottom: var(--space-6); }
+.hist-section { display: flex; flex-direction: column; margin: 0 0 var(--space-8); min-width: 0; }
+.hist-section .list-group { margin-bottom: var(--space-3); }
+.hist-help,
+.hist-empty,
+.hist-meta {
+  margin: 0 0 var(--space-3);
+  padding: 0 var(--row-inset);
+  font: var(--t-footnote);
+  letter-spacing: var(--ls-footnote);
+  color: var(--label-secondary);
+}
+.hist-empty { padding: 0; font: var(--t-subhead); }
+/* Aviso tras «Elegir archivo CSV»: el .alert solo trae margen inferior */
+.hist-section > .btn ~ [aria-live] .alert { margin-top: var(--space-3); }
+.hist-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin: 0 0 var(--space-3); }
+
+/* Vista previa */
+.hist-preview { display: flex; flex-direction: column; min-width: 0; }
+.hist-unit { margin: 0 0 var(--space-4); padding: 0; border: none; min-width: 0; }
+.hist-unit legend { padding: 0 var(--row-inset); }
+.hist-issues {
+  margin: 0 0 var(--space-3);
+  padding: 0 var(--row-inset);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font: var(--t-subhead);
+  letter-spacing: var(--ls-subhead);
+}
+.hist-issues summary {
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+  color: var(--accent-text);
+}
+.hist-issues summary::-webkit-details-marker { display: none; }
+.hist-issues summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.hist-issues ul { margin: 0; padding: 0 0 var(--space-3) var(--space-5); color: var(--label-secondary); overflow-wrap: anywhere; }
+.hist-match-row { flex-wrap: wrap; }
+.hist-match-row .list-row-main {
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+  /* es un <label>: sin esto hereda la letra pequeña de los rótulos de formulario */
+  font: var(--t-body);
+  letter-spacing: var(--ls-body);
+  color: var(--label);
+}
+.hist-select {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--tap-min);
+  margin: 0;
+  font: var(--t-subhead);
+}
+
+/* Importaciones */
+.hist-import .list-row-main { overflow-wrap: anywhere; }
+.hist-confirm { padding: 0 var(--row-inset) var(--space-3); font: var(--t-subhead); letter-spacing: var(--ls-subhead); }
+.hist-confirm p { margin: 0 0 var(--space-3); }
+
+/* Lista de entrenos */
+.hist-workout-sum { cursor: pointer; list-style: none; }
+.hist-workout-sum::-webkit-details-marker { display: none; }
+/* Flecha de desplegable: entrenos y avisos de la vista previa */
+.hist-workout-sum::after,
+.hist-issues summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-1);
+  border-right: 2px solid var(--label-tertiary);
+  border-bottom: 2px solid var(--label-tertiary);
+  transform: rotate(45deg);
+  transition: transform var(--dur) var(--ease-out);
+}
+.hist-workout[open] > .hist-workout-sum::after,
+.hist-issues[open] > summary::after { transform: rotate(-135deg); }
+.hist-workout-sum:focus-visible { outline: var(--focus-ring); outline-offset: calc(var(--focus-offset) * -1); }
+@media (hover: hover) { .hist-workout-sum:hover { background: var(--fill-quaternary); } }
+.hist-workout-title { display: block; overflow-wrap: anywhere; }
+.hist-workout-body { padding: 0 var(--row-inset) var(--space-3); }
+.hist-workout-body .hist-meta { padding: 0; }
+.hist-exercise + .hist-exercise { margin-top: var(--space-3); }
+.hist-exercise-name {
+  margin: 0 0 var(--space-1);
+  font: var(--t-subhead);
+  letter-spacing: var(--ls-subhead);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hist-exercise-alias { font-weight: 400; color: var(--label-secondary); }
+.hist-sets {
+  margin: 0;
+  padding-left: var(--space-6);
+  font: var(--t-subhead);
+  letter-spacing: var(--ls-subhead);
+  font-variant-numeric: tabular-nums;
+  color: var(--label);
+}
+.hist-set-type { color: var(--label-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hist-workout-sum::after, .hist-issues summary::after { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .hist-help, .hist-empty, .hist-meta, .hist-who, .hist-exercise-alias, .hist-set-type, .hist-issues ul { color: var(--label-on-tint); }
+}

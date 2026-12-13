@@ -68,3 +68,14 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
 - 2026-12-03: Francisco Gago (running): carreras en tabla nueva `runs` (varias por día, tiempo en Z1–Z5, RPE obligatorio) y recuperación en `diaries` (+ `hrv_score`, `ans_balance`, `sleep_rating`, `pain`, `pain_zone`); zonas = 5 por % de FC máx (`athletes.hr_max`, `hr_zones` solo admin).
   Carga = sRPE con ACWR 7/28 copiada de Control de Carga (pádel); la ACWR no entra en el estado hasta 28 d de historial y la línea base HRV pide ≥ 7 valores, para no dar «En equilibrio» sin datos.
   La app conecta con BYPASSRLS: la barrera real es `canSeeAthlete` sobre la fila guardada en cada ruta (probado con 404). Backup antes de migrar prod: rama Neon `backup-pre-gago-2026-12-03`.
+
+- 2026-12-08 · Día que Visus no entrena: override `libre` (sauna aparte vía SAUNA_DAYS) y su rutina se mueve con `md-movido` + `sourceMd`.
+  `sinCampo: true` cuando se traslada una rutina tal cual, para no colar el campo del día destino.
+  Por qué: Adrián pidió mover «la rutina del lunes» sin más; el MD-3 del 9 traía reloj de arena.
+
+- 2026-12-12 · Mapa de músculos: carga = series equivalentes (principal 1, ayuda 0,5) × esfuerzo, con 63 % que queda cada día y 10 días de ventana; 15 series = 100 %. Los músculos viven en los datos del ejercicio (`protocols.json`, `exercises.json`), no en la pantalla.
+  El plan de días pasados cuenta como hecho (la app no guarda si se hizo) y la pantalla lo dice. Un día con entreno importado sustituye a la sesión de gimnasio del plan, no al partido.
+- 2026-12-12 · Importar Strong/Hevy: un entreno es único por deportista y minuto de inicio (`workouts`, hora local sin zona), también entre las dos apps; lo que ya estaba no se toca y cada importación se puede quitar entera.
+  Las fechas van a Postgres como `text[]` con cast en SQL: postgres.js pasa `::timestamp` por `new Date()` y corre la hora.
+- 2026-12-12 · Pruebas con base de datos: solo con los scripts `*:prueba` (`scripts/dev-prueba.ts`), que se niegan a arrancar contra producción; `.env.local` apunta a producción y rellena lo que falte.
+- 2026-12-12 · Hip thrust con barra y con mancuernas: glúteo principal, isquios de ayuda (plan y catálogo de importar iguales; lo vigila `verify-fatigue`). Los de cuña quedan con los dos principales, porque ahí se buscan más los isquios.

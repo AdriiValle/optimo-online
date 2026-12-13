@@ -1,0 +1,87 @@
+/* Mapa de músculos cargados de la ficha (paso 4 de plan-fatiga-import). */
+
+/* Niveles: escala de un solo tono (aviso → peligro) hecha con tokens; el nivel siempre va también en palabra. */
+.mmap {
+  --mmap-sin_datos: var(--fill-secondary);
+  --mmap-descansado: var(--fill);
+  --mmap-algo: color-mix(in srgb, var(--warn) 35%, var(--surface));
+  --mmap-cargado: color-mix(in srgb, var(--warn) 80%, var(--surface));
+  --mmap-muy: var(--danger);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.mmap p { margin: 0; }
+
+.mmap-figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 360px;
+  margin-inline: auto;
+}
+.mmap-fig { margin: 0; min-width: 0; }
+.mmap-fig svg { display: block; width: 100%; height: auto; }
+.mmap-fig figcaption {
+  margin-top: var(--space-1);
+  text-align: center;
+  color: var(--label-secondary);
+  font: var(--t-footnote);
+  letter-spacing: var(--ls-footnote);
+}
+.mmap-base { fill: var(--fill-tertiary); }
+.mmap-m { stroke: var(--surface); stroke-width: 3; cursor: pointer; transition: opacity var(--dur-fast) var(--ease-out); }
+.mmap-l-sin_datos { fill: var(--mmap-sin_datos); background: var(--mmap-sin_datos); }
+.mmap-l-descansado { fill: var(--mmap-descansado); background: var(--mmap-descansado); }
+.mmap-l-algo { fill: var(--mmap-algo); background: var(--mmap-algo); }
+.mmap-l-cargado { fill: var(--mmap-cargado); background: var(--mmap-cargado); }
+.mmap-l-muy { fill: var(--mmap-muy); background: var(--mmap-muy); }
+
+.mmap-said { font: var(--t-callout); letter-spacing: var(--ls-callout); min-height: 1.3125em; }
+.mmap-summary { font: var(--t-headline); letter-spacing: var(--ls-headline); }
+
+.mmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--label-secondary);
+  font: var(--t-footnote);
+  letter-spacing: var(--ls-footnote);
+}
+.mmap-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.mmap-dot { width: 12px; height: 12px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--separator-soft); }
+
+/* Lista por músculo, alineada con el contenido de la tarjeta (o del plegable del deportista).
+   Entrenador: el detalle baja a su propia línea a todo el ancho, no comparte columna con el %. */
+.mmap-list { margin: 0; }
+.mmap-list .list-row { padding-inline: 0; align-items: baseline; flex-wrap: wrap; row-gap: 0; }
+.mmap-list .mmap-sub { flex-basis: 100%; }
+.mmap-list > li + li::before { left: 0; }
+.mmap-list .list-row-sub { font: var(--t-footnote); letter-spacing: var(--ls-footnote); }
+.mmap-list .list-row-detail { font: var(--t-subhead); letter-spacing: var(--ls-subhead); }
+
+.mmap-note { color: var(--label-secondary); font: var(--t-footnote); letter-spacing: var(--ls-footnote); }
+.mmap-link { align-self: flex-start; padding-inline: 0; }
+
+/* Vacío: Headline + Subhead + botón tintado. */
+.mmap-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.mmap-empty strong { font: var(--t-headline); letter-spacing: var(--ls-headline); }
+.mmap-empty span { color: var(--label-secondary); font: var(--t-subhead); letter-spacing: var(--ls-subhead); }
+.mmap-empty .btn { margin-top: var(--space-3); max-width: 100%; white-space: normal; }
+
+@media (hover: hover) {
+  .mmap-m:hover { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmap-m { transition: none; }
+}
+
+@media (prefers-contrast: more) {
+  .mmap-m { stroke: var(--label); stroke-width: 2; }
+  .mmap-dot { box-shadow: inset 0 0 0 1px var(--label); }
+  .mmap-note, .mmap-legend, .mmap-fig figcaption, .mmap-empty span { color: var(--label-on-tint); }
+}

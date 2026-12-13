@@ -15,7 +15,11 @@
     "db:reset-passwords": "tsx db/reset-dev-passwords.ts",
     "db:seed-nutritionist": "tsx db/seed-nutritionist.ts",
     "db:seed-foods": "tsx db/seed-foods.ts",
-    "plan:parity": "tsx scripts/plan-parity.ts"
+    "plan:parity": "tsx scripts/plan-parity.ts",
+    "dev:prueba": "tsx scripts/dev-prueba.ts node node_modules/next/dist/bin/next dev --port 3010",
+    "db:migrate:prueba": "tsx scripts/dev-prueba.ts node node_modules/tsx/dist/cli.mjs db/migrate.ts",
+    "db:seed:prueba": "tsx scripts/dev-prueba.ts node node_modules/tsx/dist/cli.mjs db/seed-prueba.ts",
+    "db:rollback:prueba": "tsx scripts/dev-prueba.ts psql {DATABASE_URL_UNPOOLED} -v ON_ERROR_STOP=1 -f db/rollback/2026-12-12-entrenos.sql"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

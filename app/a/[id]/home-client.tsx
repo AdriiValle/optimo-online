@@ -273,7 +273,36 @@ type Props = {
   runHeart?: { hrMax: number | null; hrZones: number[] | null } | null;
   /** Solo admin + running: carreras y diarios de 210 d para el análisis de carreras. */
   runAnalysis?: AnalysisInput | null;
+  /** Mapa de músculos (pintado en el servidor); `null` si no hay tablas de entrenos. */
+  muscleMap?: MuscleMapParts | null;
 };
+
+type MuscleMapParts = { title: string; summary: string | null; figure: ReactNode; details: ReactNode };
+
+/** Tarjeta del mapa de músculos. La figura llega del servidor; aquí solo se resuelve el toque. */
+function MuscleCard({ title, summary, figure, details }: MuscleMapParts) {
+  const [said, setSaid] = useState<string | null>(null);
+  return (
+    <section className="card dash-pane mmap" aria-labelledby="mmap-title">
+      <h2 id="mmap-title">{title}</h2>
+      {summary ? <p className="mmap-summary">{summary}</p> : null}
+      {figure ? (
+        <>
+          <div
+            className="mmap-tap"
+            onClick={(e) => setSaid((e.target as Element).closest("[data-say]")?.getAttribute("data-say") ?? null)}
+          >
+            {figure}
+          </div>
+          <p className="mmap-said" aria-live="polite">
+            {said ?? "Toca un músculo para ver cómo está."}
+          </p>
+        </>
+      ) : null}
+      {details}
+    </section>
+  );
+}
 
 function emptyDiary(athleteId: string, date: string): Diary {
   return {
@@ -315,7 +344,8 @@ export function HomeClient({
   callbackDevice,
   callbackMsg,
   runHeart,
-  runAnalysis
+  runAnalysis,
+  muscleMap
 }: Props) {
   const [planRows, setPlanRows] = useState(plans);
   const byDate = useMemo(() => Object.fromEntries(planRows.map((p) => [p.date, p])), [planRows]);
@@ -823,11 +853,13 @@ export function HomeClient({
             </section>
           )
         ) : null}
+        {pane === "train" && !isAdmin && muscleMap ? <MuscleCard {...muscleMap} /> : null}
         {pane === "food" ? nutrition : null}
         {pane === "log" && running ? runLog : null}
         {pane === "log" && !running && !isAdmin ? diaryForm : null}
         {pane === "stats" && isAdmin && history ? (
           <section className="dash-pane">
+            {muscleMap ? <MuscleCard {...muscleMap} /> : null}
             {running && runAnalysis ? <RunAnalysis input={runAnalysis} today={historyTo} /> : null}
             <Analisis
               diaries={history}
