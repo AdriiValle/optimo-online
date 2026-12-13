@@ -79,3 +79,5 @@ Tras cada slice, 3 líneas. El worker no hereda el chat.
   Las fechas van a Postgres como `text[]` con cast en SQL: postgres.js pasa `::timestamp` por `new Date()` y corre la hora.
 - 2026-12-12 · Pruebas con base de datos: solo con los scripts `*:prueba` (`scripts/dev-prueba.ts`), que se niegan a arrancar contra producción; `.env.local` apunta a producción y rellena lo que falte.
 - 2026-12-12 · Hip thrust con barra y con mancuernas: glúteo principal, isquios de ayuda (plan y catálogo de importar iguales; lo vigila `verify-fatigue`). Los de cuña quedan con los dos principales, porque ahí se buscan más los isquios.
+- 2026-12-13 · Fuera la importación de Strong y Hevy: ningún jugador de Adrián usa esas apps y no quiere mezclarlas con la suya. Queda solo el mapa de músculos, con plan, diario, carreras y partidos.
+  Anula las decisiones del 12-dic sobre importar. Lección: antes de construir una función sacada de otra app, confirmar con Adrián que alguien la usaría.
