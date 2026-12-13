@@ -101,3 +101,4 @@ La oficina tiene la suya, aparte.
 - 2026-12-13 · Publicado con el OK de Adrián: monigote opcional en «Molestias», fuera la carga calculada y la importación de Strong/Hevy (main eea9197). Falta su sí para borrar `workouts` y `workout_sets`.
 - 2026-12-13 · Borradas de producción las tablas `workouts` y `workout_sets` (0 filas), con el sí de Adrián. Cerrado lo de Strong y Hevy.
 - 2026-12-13 · Arreglado en localhost el diario que pisaba datos al cambiar de día; sin commit, falta el OK para publicar.
+- 2026-12-13 · Publicado el arreglo del diario que pisaba datos al cambiar de día (main 540d708).
