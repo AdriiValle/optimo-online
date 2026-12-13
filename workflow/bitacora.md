@@ -99,3 +99,4 @@ La oficina tiene la suya, aparte.
 - 2026-12-13 · Adrián descarta la importación de Strong y Hevy: quitada en `dev` sin commit, falta su OK para publicar.
 - 2026-12-13 · Adrián descarta la carga calculada: fuera del código; el monigote queda opcional en «Molestias» del diario. Probado en localhost, sin commit ni publicar. Se cierra el chat; se retoma desde `session.md`.
 - 2026-12-13 · Publicado con el OK de Adrián: monigote opcional en «Molestias», fuera la carga calculada y la importación de Strong/Hevy (main eea9197). Falta su sí para borrar `workouts` y `workout_sets`.
+- 2026-12-13 · Borradas de producción las tablas `workouts` y `workout_sets` (0 filas), con el sí de Adrián. Cerrado lo de Strong y Hevy.
