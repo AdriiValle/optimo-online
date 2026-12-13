@@ -1,6 +1,6 @@
 // Datos inventados para la rama Neon de prueba (prueba-entrenos). Nunca contra producción.
 // Uso: npm run db:seed:prueba (carga .env.prueba.local). Repetible: rehace plan, diarios y carreras
-// de estas 4 cuentas con fechas relativas a hoy; no toca workouts ni nada más.
+// de estas 4 cuentas con fechas relativas a hoy; no toca nada más.
 import bcrypt from "bcryptjs";
 import { unpooledSql } from "../lib/db";
 import { addDays, dateKey } from "../lib/dates";

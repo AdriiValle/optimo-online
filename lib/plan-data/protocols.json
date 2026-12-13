@@ -1,707 +1,276 @@
 {
   "rutina-movilidad-1": {
     "label": "Movilidad 1 (cadera)",
-    "qty": "6 reps / ejercicio · 1 serie",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "6 reps / ejercicio · 1 serie"
   },
   "rutina-movilidad-2": {
     "label": "Movilidad 2 (lumbar)",
-    "qty": "6 reps / ejercicio · 1 serie",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "6 reps / ejercicio · 1 serie"
   },
   "rutina-movilidad-slider-1": {
     "label": "Movilidad sliders",
-    "qty": "6 reps / ejercicio · 1 serie",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "6 reps / ejercicio · 1 serie"
   },
   "rutina-movilidad-4": {
     "label": "Movilidad isquio",
-    "qty": "6 reps / ejercicio · 1 serie",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "6 reps / ejercicio · 1 serie"
   },
   "movilidad-cadera-lumbar-1": {
     "label": "Movilidad cadera",
-    "qty": "6 reps / ejercicio · 1 serie",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "6 reps / ejercicio · 1 serie"
   },
   "movilidad-lumbar-especifica": {
     "label": "Movilidad lumbar (específica)",
-    "qty": "6 reps / ejercicio · 1 serie",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "6 reps / ejercicio · 1 serie"
   },
   "rutina-movilidad-3": {
     "label": "Movilidad tobillo",
-    "qty": "6 reps / ejercicio · 1 serie",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "6 reps / ejercicio · 1 serie"
   },
   "activacion-basica-isquios-1": {
     "label": "Activación básica isquios",
-    "qty": "6–8 reps · 1 serie",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "isquios"
-      ],
-      "assist": []
-    }
+    "qty": "6–8 reps · 1 serie"
   },
   "activacion-complementaria-isquios-1": {
     "label": "Activación complementaria isquios 1",
-    "qty": "6–8 reps · 1 serie",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "isquios"
-      ],
-      "assist": []
-    }
+    "qty": "6–8 reps · 1 serie"
   },
   "activacion-complementaria-isquios-2": {
     "label": "Activación complementaria isquios 2",
-    "qty": "6–8 reps · 1 serie",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "isquios"
-      ],
-      "assist": []
-    }
+    "qty": "6–8 reps · 1 serie"
   },
   "activacion-basica-aductores": {
     "label": "Activación básica aductores",
-    "qty": "6–8 reps · 1 serie",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "aductores"
-      ],
-      "assist": []
-    }
+    "qty": "6–8 reps · 1 serie"
   },
   "activacion-adicional-aductores-1": {
     "label": "Activación adicional aductores (complementaria 1)",
-    "qty": "6–8 reps · 1 serie",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "aductores"
-      ],
-      "assist": []
-    }
+    "qty": "6–8 reps · 1 serie"
   },
   "activacion-complementaria-aductores-2": {
     "label": "Activación complementaria aductores 2",
-    "qty": "6–8 reps · 1 serie",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "aductores"
-      ],
-      "assist": []
-    }
+    "qty": "6–8 reps · 1 serie"
   },
   "activacion-basica-lumbar-1": {
     "label": "Activación básica lumbar",
-    "qty": "6–8 reps · 1 serie",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "lumbar"
-      ],
-      "assist": []
-    }
+    "qty": "6–8 reps · 1 serie"
   },
   "oso-isometrico": {
     "label": "Oso isométrico",
     "qty": "15 s · 2 series",
-    "info": "Mantén la posición de oso 15 segundos. Haz 2 series.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "abdomen"
-      ],
-      "assist": [
-        "hombro"
-      ]
-    }
+    "info": "Mantén la posición de oso 15 segundos. Haz 2 series."
   },
   "oso-pierna-atras-rodilla-pecho": {
     "label": "Oso: pierna atrás + rodilla al pecho (sin apoyar)",
     "qty": "10 reps seguidas / pierna",
-    "info": "Desde oso, extiende la pierna atrás y lleva la rodilla al pecho sin apoyar. Haz 10 seguidas y cambia de pierna.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "abdomen"
-      ],
-      "assist": [
-        "hombro"
-      ]
-    }
+    "info": "Desde oso, extiende la pierna atrás y lleva la rodilla al pecho sin apoyar. Haz 10 seguidas y cambia de pierna."
   },
   "oso-pierna-extendida-mano-contraria": {
     "label": "Oso: pierna extendida + mano contraria",
     "qty": "15 s · 2 series / pierna",
-    "info": "En oso, extiende pierna y mano contrarias y mantén 15 segundos. Haz 2 series por pierna.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "abdomen"
-      ],
-      "assist": [
-        "oblicuos",
-        "hombro"
-      ]
-    }
+    "info": "En oso, extiende pierna y mano contrarias y mantén 15 segundos. Haz 2 series por pierna."
   },
   "bicho-muerto-elastico-empeines": {
     "label": "Bicho muerto (elástico corto en empeines)",
     "qty": "10 reps / pierna",
-    "info": "Tumbado boca arriba, bicho muerto con elástico corto en los empeines; las manos no hacen nada. Extiende una pierna 10 veces. Trabajas la cara anterior y superior del cuádriceps y los flexores de cadera.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "abdomen"
-      ],
-      "assist": []
-    }
+    "info": "Tumbado boca arriba, bicho muerto con elástico corto en los empeines; las manos no hacen nada. Extiende una pierna 10 veces. Trabajas la cara anterior y superior del cuádriceps y los flexores de cadera."
   },
   "caballero-isometrico-rodilla-cerca-suelo": {
     "label": "Caballero isométrico (rodilla 1–2 cm del suelo)",
     "qty": "15 s / pierna",
-    "info": "En caballero, deja la rodilla de atrás a 1–2 cm del suelo y mantén 15 segundos. Cambia de pierna.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": [
-        "aductores"
-      ]
-    }
+    "info": "En caballero, deja la rodilla de atrás a 1–2 cm del suelo y mantén 15 segundos. Cambia de pierna."
   },
   "caballero-subida-posicion-a": {
     "label": "Caballero a posición de A",
     "qty": "8 reps",
-    "info": "Desde caballero sube a la posición de A, baja lento hasta tocar el suelo y sube rápido. Carga el cuádriceps de atrás.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": []
-    }
+    "info": "Desde caballero sube a la posición de A, baja lento hasta tocar el suelo y sube rápido. Carga el cuádriceps de atrás."
   },
   "caballero-tandem": {
     "label": "Caballero a tándem",
     "qty": "8 reps",
-    "info": "Desde caballero levántate a tándem.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": []
-    }
+    "info": "Desde caballero levántate a tándem."
   },
   "fuerza-cuadriceps-bilateral": {
     "label": "Sentadilla española (2 piernas, cajón 30 cm, elástico tenso)",
     "qty": "10 reps · 1 serie",
-    "info": "Elástico tenso. Siéntate en el cajón de 30 cm a dos piernas: 10 repeticiones, 1 serie. Controla la bajada (excéntrica) y que cueste subir (concéntrica). Foco en vasto interno; tras la activación notarás mucho trabajo metabólico y acidez.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps"
-      ],
-      "assist": [
-        "gluteo"
-      ]
-    }
+    "info": "Elástico tenso. Siéntate en el cajón de 30 cm a dos piernas: 10 repeticiones, 1 serie. Controla la bajada (excéntrica) y que cueste subir (concéntrica). Foco en vasto interno; tras la activación notarás mucho trabajo metabólico y acidez."
   },
   "fuerza-cuadriceps-unilateral": {
     "label": "Sentadilla española (1 pierna, cajón 45 cm, elástico tenso)",
     "qty": "10 reps · 2 series / pierna",
-    "info": "Igual que a dos piernas, pero cajón de 45 cm (más alto porque a una pierna es más duro e incómodo): 10 repeticiones, 2 series por pierna. Mismo foco en vasto interno y en excéntrica–concéntrica.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps"
-      ],
-      "assist": [
-        "gluteo"
-      ]
-    }
+    "info": "Igual que a dos piernas, pero cajón de 45 cm (más alto porque a una pierna es más duro e incómodo): 10 repeticiones, 2 series por pierna. Mismo foco en vasto interno y en excéntrica–concéntrica."
   },
   "fuerza-cuadriceps-salto-cajon": {
     "label": "Salto al cajón desde sentado (30 cm → cajón 60 cm, 2 piernas)",
     "qty": "6 saltos · 2 series",
-    "info": "Squat jump al cajón: quitas la excéntrica y dejas el concéntrico rápido; menos riesgo de fatiga y trabajas velocidades en extensión (triple extensión). Aún no es plyo: es la primera piedra, muy progresivo. El cajón de 60 cm es alto (difícil; aún no saltarás con calma). Sales del cajón de 30 cm: 6 saltos × 2 series. Entre series: plancha o tren superior.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": [
-        "gemelo"
-      ]
-    }
+    "info": "Squat jump al cajón: quitas la excéntrica y dejas el concéntrico rápido; menos riesgo de fatiga y trabajas velocidades en extensión (triple extensión). Aún no es plyo: es la primera piedra, muy progresivo. El cajón de 60 cm es alto (difícil; aún no saltarás con calma). Sales del cajón de 30 cm: 6 saltos × 2 series. Entre series: plancha o tren superior."
   },
   "fuerza-cuadriceps-zancada-caballero-mancuernas": {
     "label": "Zancadas ida y vuelta desde caballero con mancuernas",
     "qty": "8 reps / pierna · 2 series",
     "info": "Desde caballero, zancada con mancuernas: vas y vuelves a la posición de partida. 8 repeticiones por pierna, 2 series.",
     "video": "https://youtu.be/GF7wQbGn-tM",
-    "blurb": "Zancadas ida y vuelta desde caballero, con dos mancuernas : brazos extendidos, pesas debajo de la cadera. Cómo se hace: zancada hacia delante buscando que la rodilla de atrás roce el suelo al llegar a la zancada. A la vez, balancear las pesas hacia arriba en curl de bíceps. Freno adelante y, sin demasiada espera, volver del tirón a la posición de caballero.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": [
-        "aductores",
-        "isquios"
-      ]
-    }
+    "blurb": "Zancadas ida y vuelta desde caballero, con dos mancuernas : brazos extendidos, pesas debajo de la cadera. Cómo se hace: zancada hacia delante buscando que la rodilla de atrás roce el suelo al llegar a la zancada. A la vez, balancear las pesas hacia arriba en curl de bíceps. Freno adelante y, sin demasiada espera, volver del tirón a la posición de caballero."
   },
   "fuerza-cuadriceps-salto-cajon-carga": {
     "label": "Salto al cajón desde sentado con carga (2×2,5 kg o disco 5 kg)",
     "qty": "6 saltos · 2 series",
-    "info": "Mismo salto al cajón desde sentado (sin excéntrica, concéntrico rápido) pero con carga: 2 mancuernas de 2,5 kg o un disco de 5 kg (5 kg en total). 6 saltos × 2 series. Entre series: plancha o tren superior.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": [
-        "gemelo"
-      ]
-    }
+    "info": "Mismo salto al cajón desde sentado (sin excéntrica, concéntrico rápido) pero con carga: 2 mancuernas de 2,5 kg o un disco de 5 kg (5 kg en total). 6 saltos × 2 series. Entre series: plancha o tren superior."
   },
   "fuerza-cuadriceps-hop-jump-trx": {
     "label": "Salto + TRX",
     "qty": "10 reps · 2 series",
     "info": "Salto vertical muy alto con TRX: triple extensión al subir y triple flexión amortiguando al máximo al caer, saliendo otra vez a máxima velocidad. 10 repeticiones, 2 series.",
     "video": "https://youtu.be/g1jEO-z8vRU",
-    "blurb": "Salto vertical muy alto con asistencia de TRX en las manos (el TRX quita peso de las extremidades superiores y permite velocidades supramáximas). Subida: triple extensión de tobillo + rodilla + cadera buscando la máxima altura. Caída: triple flexión amortiguando al máximo para salir otra vez a máxima velocidad (mínimo tiempo de contacto, rebote explosivo).",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gemelo"
-      ],
-      "assist": [
-        "gluteo"
-      ]
-    }
+    "blurb": "Salto vertical muy alto con asistencia de TRX en las manos (el TRX quita peso de las extremidades superiores y permite velocidades supramáximas). Subida: triple extensión de tobillo + rodilla + cadera buscando la máxima altura. Caída: triple flexión amortiguando al máximo para salir otra vez a máxima velocidad (mínimo tiempo de contacto, rebote explosivo)."
   },
   "fuerza-isquios-bilateral": {
     "label": "Hip thrust sin peso (pies en cuña)",
     "qty": "8 reps 2 piernas + 8 + 8 por pierna · 2 series",
-    "info": "Pies en la cuña (o plano inclinado). 8 reps a dos piernas, luego 8 a una pierna y 8 a la otra. Va en superset con el isométrico de cuña: 2 series del bloque completo (este ejercicio + el isométrico).",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo",
-        "isquios"
-      ],
-      "assist": []
-    }
+    "info": "Pies en la cuña (o plano inclinado). 8 reps a dos piernas, luego 8 a una pierna y 8 a la otra. Va en superset con el isométrico de cuña: 2 series del bloque completo (este ejercicio + el isométrico)."
   },
   "fuerza-isquios-isometrico-cuna": {
     "label": "Isométrico cuña (gemelo y sóleo activos)",
     "qty": "15 s / pierna · 2 series",
-    "info": "Punta del pie en la cuña, gemelo y sóleo muy activos. Mantén 15 segundos con una pierna y 15 con la otra. Va en superset con el hip thrust sin peso: 2 series del bloque completo.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "isquios",
-        "gemelo"
-      ],
-      "assist": [
-        "gluteo"
-      ]
-    }
+    "info": "Punta del pie en la cuña, gemelo y sóleo muy activos. Mantén 15 segundos con una pierna y 15 con la otra. Va en superset con el hip thrust sin peso: 2 series del bloque completo."
   },
   "fuerza-isquios-unilateral": {
     "label": "Hip thrust cuña, solo punta del pie",
     "qty": "8 reps / pierna · 2 series",
-    "info": "Misma cuña, pero solo la punta del pie apoyada, gemelo activo. 8 reps por pierna, 2 series consecutivas. Sigue siendo hip thrust / cadena posterior, no cambia el patrón.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo",
-        "isquios"
-      ],
-      "assist": [
-        "gemelo"
-      ]
-    }
+    "info": "Misma cuña, pero solo la punta del pie apoyada, gemelo activo. 8 reps por pierna, 2 series consecutivas. Sigue siendo hip thrust / cadena posterior, no cambia el patrón."
   },
   "fuerza-isquios-mancuernas-miniband": {
     "label": "Hip thrust con mancuernas y mini-band",
     "qty": "8 reps / pierna · 2 series",
-    "info": "Dos mancuernas de 5 kg (10 kg en total) en la cadera, unidas por una mini-band. 8 reps a una pierna y 8 a la otra, 2 series.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "info": "Dos mancuernas de 5 kg (10 kg en total) en la cadera, unidas por una mini-band. 8 reps a una pierna y 8 a la otra, 2 series."
   },
   "hip-thrust-barra": {
     "label": "Hip thrust con barra",
     "qty": "Barra 6–7 reps · 1 serie\n40 kg · 2×8 reps",
-    "info": "Calienta con la barra sola: 6 o 7 repeticiones, 1 serie. Después hip thrust con 40 kg: 2 series de 8 repeticiones.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "info": "Calienta con la barra sola: 6 o 7 repeticiones, 1 serie. Después hip thrust con 40 kg: 2 series de 8 repeticiones."
   },
   "fuerza-isquios-mancuernas-bilateral": {
     "label": "Hip thrust con mancuernas y mini-band",
     "qty": "8 reps · 2 series",
     "info": "Dos mancuernas de 5 kg (10 kg en total) en la cadera, unidas por una mini-band. 8 reps, 2 series.",
     "video": "https://youtu.be/Hmsh7MOtRJE",
-    "blurb": "Posición hip-thrust a dos piernas. Dos mancuernas de 5 kg (10 kg en total) sobre la cadera, unidas por una mini-band (elástico). 8 repeticiones. Adrián pide 2 series.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "blurb": "Posición hip-thrust a dos piernas. Dos mancuernas de 5 kg (10 kg en total) sobre la cadera, unidas por una mini-band (elástico). 8 repeticiones. Adrián pide 2 series."
   },
   "fuerza-isquios-mancuernas-unilateral": {
     "label": "Hip thrust unilateral con mancuernas y mini-band",
     "qty": "8 reps / pierna · 2 series",
     "info": "Dos mancuernas de 5 kg (10 kg en total) en la cadera, unidas por una mini-band. 8 reps a una pierna y 8 a la otra, 2 series.",
     "video": "https://youtu.be/SqkGNg8OlnQ",
-    "blurb": "Posición hip-thrust a una pierna. Dos mancuernas de 5 kg (10 kg en total) sobre la cadera, unidas por una mini-band (elástico). 8 repeticiones a una pierna y 8 a la otra. Adrián pide 2 series.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "blurb": "Posición hip-thrust a una pierna. Dos mancuernas de 5 kg (10 kg en total) sobre la cadera, unidas por una mini-band (elástico). 8 repeticiones a una pierna y 8 a la otra. Adrián pide 2 series."
   },
   "hip-thrust-barra-50": {
     "label": "Hip thrust con barra",
     "qty": "50 kg · 2×8 reps",
-    "info": "Hip thrust con 50 kg: 2 series de 8 repeticiones.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "info": "Hip thrust con 50 kg: 2 series de 8 repeticiones."
   },
   "fuerza-isquios-salida-cajon-sagital-medball": {
     "label": "Salida a cajón desde caballero (plano sagital) con pelota medicinal",
     "qty": "6 reps / pierna · 1 serie",
     "info": "Desde posición de caballero, salida al cajón en el plano sagital con pelota medicinal. 6 repeticiones por pierna, 1 serie.",
     "video": "https://youtu.be/_FhaccyHGOU",
-    "blurb": "Desde caballero, zancada hacia delante terminando con el pie delantero encima del cajón. Al llegar arriba, triple extensión lanzando la cadera y terminando de puntillas con la pierna trasera. Mantener estabilidad sobre la pierna delantera.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "blurb": "Desde caballero, zancada hacia delante terminando con el pie delantero encima del cajón. Al llegar arriba, triple extensión lanzando la cadera y terminando de puntillas con la pierna trasera. Mantener estabilidad sobre la pierna delantera."
   },
   "fuerza-isquios-salida-cajon-frontal-abierto-medball": {
     "label": "Salida a cajón desde caballero (plano frontal, lado abierto) con pelota medicinal",
     "qty": "6 reps / pierna · 1 serie",
     "info": "Desde posición de caballero, salida al cajón en el plano frontal por el lado abierto (el lado de la rodilla apoyada) con pelota medicinal. 6 repeticiones por pierna, 1 serie.",
     "video": "https://youtu.be/yfBsDB-zfBU",
-    "blurb": "Desde caballero mirando al frente, el cajón está al lado (no delante). Se lanza la pierna al cajón con patrón de triple extensión (cadera + rodilla + tobillo) mientras se cambia de plano (salida hacia el lado).",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo",
-        "aductores"
-      ],
-      "assist": [
-        "cuadriceps"
-      ]
-    }
+    "blurb": "Desde caballero mirando al frente, el cajón está al lado (no delante). Se lanza la pierna al cajón con patrón de triple extensión (cadera + rodilla + tobillo) mientras se cambia de plano (salida hacia el lado)."
   },
   "aceleracion-sled-push": {
     "label": "Sled push (trineo empujando)",
-    "qty": "3×5 m · 1 serie · 45–50 kg",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": [
-        "gemelo"
-      ]
-    }
+    "qty": "3×5 m · 1 serie · 45–50 kg"
   },
   "sauna-exposicion": {
     "label": "Exposición a sauna",
-    "qty": "10 min · 1 vez",
-    "muscles": {
-      "kind": "ninguno",
-      "main": [],
-      "assist": []
-    }
+    "qty": "10 min · 1 vez"
   },
   "campo-reloj-arena": {
     "label": "Reloj de arena",
-    "qty": "4 diagonales · 1 serie · ~90% Vmax",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "isquios",
-        "cuadriceps"
-      ],
-      "assist": [
-        "gluteo",
-        "gemelo",
-        "aductores"
-      ]
-    }
+    "qty": "4 diagonales · 1 serie · ~90% Vmax"
   },
   "tren-superior-empujes-1": {
     "label": "Tren superior empujes 1",
-    "qty": "",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "pecho",
-        "triceps"
-      ],
-      "assist": [
-        "hombro"
-      ]
-    }
+    "qty": ""
   },
   "hip-thrust-barra-60": {
     "label": "Hip thrust con barra",
     "qty": "60 kg · 2×8 reps",
-    "info": "Hip thrust con 60 kg: 2 series de 8 repeticiones.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "info": "Hip thrust con 60 kg: 2 series de 8 repeticiones."
   },
   "fuerza-isquios-mancuernas-unilateral-12-5": {
     "label": "Hip thrust unilateral con mancuernas y mini-band",
     "qty": "8 reps / pierna · 2 series",
     "info": "Dos mancuernas de 12,5 kg (25 kg en total) en la cadera, unidas por una mini-band. 8 reps a una pierna y 8 a la otra, 2 series.",
     "video": "https://youtu.be/SqkGNg8OlnQ",
-    "blurb": "Posición hip-thrust a una pierna. Dos mancuernas de 12,5 kg (25 kg en total) sobre la cadera, unidas por una mini-band (elástico). 8 repeticiones a una pierna y 8 a la otra. 2 series.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "blurb": "Posición hip-thrust a una pierna. Dos mancuernas de 12,5 kg (25 kg en total) sobre la cadera, unidas por una mini-band (elástico). 8 repeticiones a una pierna y 8 a la otra. 2 series."
   },
   "fuerza-isquios-salida-cajon-sagital-medball-2s": {
     "label": "Salida a cajón desde caballero (plano sagital) con pelota medicinal",
     "qty": "6 reps / pierna · 2 series",
     "info": "Desde posición de caballero, salida al cajón en el plano sagital con pelota medicinal. 6 repeticiones por pierna, 2 series.",
     "video": "https://youtu.be/_FhaccyHGOU",
-    "blurb": "Desde caballero, zancada hacia delante terminando con el pie delantero encima del cajón. Al llegar arriba, triple extensión lanzando la cadera y terminando de puntillas con la pierna trasera. Mantener estabilidad sobre la pierna delantera.",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": [
-        "isquios"
-      ]
-    }
+    "blurb": "Desde caballero, zancada hacia delante terminando con el pie delantero encima del cajón. Al llegar arriba, triple extensión lanzando la cadera y terminando de puntillas con la pierna trasera. Mantener estabilidad sobre la pierna delantera."
   },
   "fuerza-isquios-salida-cajon-frontal-abierto-medball-2s": {
     "label": "Salida a cajón desde caballero (plano frontal, lado abierto) con pelota medicinal",
     "qty": "6 reps / pierna · 2 series",
     "info": "Desde posición de caballero, salida al cajón en el plano frontal por el lado abierto (el lado de la rodilla apoyada) con pelota medicinal. 6 repeticiones por pierna, 2 series.",
     "video": "https://youtu.be/yfBsDB-zfBU",
-    "blurb": "Desde caballero mirando al frente, el cajón está al lado (no delante). Se lanza la pierna al cajón con patrón de triple extensión (cadera + rodilla + tobillo) mientras se cambia de plano (salida hacia el lado).",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo",
-        "aductores"
-      ],
-      "assist": [
-        "cuadriceps"
-      ]
-    }
+    "blurb": "Desde caballero mirando al frente, el cajón está al lado (no delante). Se lanza la pierna al cajón con patrón de triple extensión (cadera + rodilla + tobillo) mientras se cambia de plano (salida hacia el lado)."
   },
   "md2-puente-gluteo-medio-elastico": {
     "label": "Puente de glúteo medio con elástico",
     "qty": "8 reps · 2 series",
     "info": "Tumbado boca arriba en posición de puente, con el elástico en las rodillas. Sube la cadera y empuja las rodillas hacia fuera contra el elástico durante todo el puente. 8 repeticiones, 2 series, sin prisa.",
     "blurb": "Puente de glúteo con elástico para activar el glúteo medio: se trabaja la abducción contra el elástico manteniendo la cadera arriba. Ejercicio de activación isométrica y de palanca corta, sin excéntrico fuerte: no fatiga ni deja agujetas. El elástico va en las rodillas, y se empuja hacia fuera (abducción) durante todo el puente.",
-    "video": "https://youtu.be/g0ltjKpWuMM",
-    "muscles": {
-      "kind": "activacion",
-      "main": [
-        "gluteo"
-      ],
-      "assist": []
-    }
+    "video": "https://youtu.be/g0ltjKpWuMM"
   },
   "md2-bicho-muerto-elastico-empeines": {
     "label": "Bicho muerto con elástico en los empeines",
     "qty": "8 reps / pierna · 2 series",
     "info": "Tumbado boca arriba con un elástico corto en los empeines; las manos no hacen nada. Extiende una pierna controlando el movimiento. 8 repeticiones por pierna, 2 series.",
     "blurb": "En el suelo, tumbado boca arriba (supino), posición de bicho muerto. Elástico corto en los empeines. Las manos no hacen nada. Una pierna se extiende y vuelve; después la otra (10 por pierna en cadena anterior; 8 por pierna en MD+2).",
-    "video": "https://youtu.be/vmLOCAHfXI8",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "abdomen"
-      ],
-      "assist": []
-    }
+    "video": "https://youtu.be/vmLOCAHfXI8"
   },
   "md2-plancha-lateral-aduccion-subir-bajar": {
     "label": "Plancha lateral con abducción de pierna (subir y bajar)",
     "qty": "8 reps · 2 series",
     "info": "En plancha lateral, la pierna de arriba sube y baja en abducción mientras el cuerpo se mantiene en línea. 8 repeticiones, 2 series (cada lado).",
     "blurb": "En plancha lateral, la pierna de arriba sube y baja (abducción de cadera) mientras el cuerpo se mantiene en línea.",
-    "video": "https://youtu.be/XwdT3LOnhPs",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "oblicuos",
-        "gluteo"
-      ],
-      "assist": [
-        "abdomen"
-      ]
-    }
+    "video": "https://youtu.be/XwdT3LOnhPs"
   },
   "md2-plancha-lateral-aduccion-isometrica-giro": {
     "label": "Plancha lateral, abducción mantenida y giro de tronco",
     "qty": "8 reps / lado · 1 serie",
     "info": "En plancha lateral con la abducción de pierna mantenida en isométrico, giro del tronco metiendo la mano por dentro y sacándola hacia fuera. 8 veces por cada lado, 1 serie.",
     "blurb": "Mismo ejercicio que la plancha lateral con abducción de pierna, pero con la pierna de arriba mantenida en abducción (isométrico) mientras se hace un giro de tronco con la mano, metiéndola por dentro y sacándola por fuera. El giro es el de la plancha lateral con rotación de tronco; aquí se añade la pierna mantenida.",
-    "video": "https://youtu.be/O_B3nCJKWMI",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "oblicuos",
-        "gluteo"
-      ],
-      "assist": [
-        "abdomen",
-        "hombro"
-      ]
-    }
+    "video": "https://youtu.be/O_B3nCJKWMI"
   },
   "md2-aduccion-supino-90-45": {
     "label": "Aducción tumbado con fitball (rodillas a 90°, cadera a 45°)",
     "qty": "8 reps · 2 series",
     "info": "Tumbado boca arriba, rodillas flexionadas a 90° y cadera a 45°. Aducción apretando un fitball entre las rodillas y soltando con control. 8 repeticiones, 2 series.",
     "blurb": "Tumbado boca arriba (supino), rodillas a 90° y cadera a 45°. Un fitball entre las rodillas: aducción apretando hacia dentro y soltando con control.",
-    "video": "https://youtu.be/PdM9S8YNsOg",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "aductores"
-      ],
-      "assist": []
-    }
+    "video": "https://youtu.be/PdM9S8YNsOg"
   },
   "md2-zancada-atras-fitball-pared": {
     "label": "Zancada atrás empujando fitball contra la pared",
     "qty": "6 reps / pierna · 2 series",
     "info": "De lado a la pared, con un fitball entre tú y la pared a la altura del codo o del hombro. Haz una zancada atrás y empuja el fitball contra la pared con el lado de fuera todo el rato, tanto al bajar como al subir (fase excéntrica y concéntrica). 6 repeticiones por pierna, 2 series.",
     "blurb": "Zancada atrás empujando un fitball contra la pared, con el fitball a la altura del codo / hombro. La pierna de fuera trabaja empujando constantemente. Truco: apretar el fitball tanto en la bajada como en la subida (fase excéntrica y concéntrica). Si no se aprieta, no trabaja el glúteo medio, que es lo que se busca: la estabilidad de cadera.",
-    "video": "https://youtu.be/R3vv_YWSRsc",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "gluteo"
-      ],
-      "assist": [
-        "cuadriceps"
-      ]
-    }
+    "video": "https://youtu.be/R3vv_YWSRsc"
   },
   "md2-sentadilla-unilateral-fitball-pared": {
     "label": "Sentadilla a una pierna con fitball contra la pared",
     "qty": "6 reps / pierna · 2 series",
     "info": "De pie, de lado a la pared, con un fitball entre la rodilla de la pierna libre y la pared. Aprieta el fitball con la rodilla (esa pierna queda en abducción) mientras haces una sentadilla a una pierna con la otra, bajando y subiendo con control. 6 repeticiones por pierna, 2 series.",
     "blurb": "Sentadilla a una pierna mientras la otra pierna aprieta con la rodilla un fitball contra la pared. La pierna que aprieta el fitball está en abducción, lo que trabaja mucho el glúteo medio. Va justo después de la zancada atrás con fitball.",
-    "video": "https://youtu.be/pQVxWcKiijI",
-    "muscles": {
-      "kind": "fuerza",
-      "main": [
-        "cuadriceps",
-        "gluteo"
-      ],
-      "assist": []
-    }
+    "video": "https://youtu.be/pQVxWcKiijI"
   }
 }
