@@ -450,7 +450,7 @@ export const POSTERIOR_FUERZA_V2_DESDE = "2026-12-04";
 
 export type DayOverrideKind = "libre" | "vacaciones" | "pretemporada" | "pendiente" | "club" | "recovery-club" | "amistoso" | "anterior-v2" | "md-movido" | "isquio-sled" | "activacion-general" | "posterior-v2";
 
-export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOverrideKind; note?: string; venue?: "casa" | "fuera"; sourceMd?: string; rival?: string; sinCampo?: boolean }> = {
+export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOverrideKind; title?: string; note?: string; venue?: "casa" | "fuera"; sourceMd?: string; rival?: string; sinCampo?: boolean }> = {
   "2026-11-08": { mdTag: "MD+1", kind: "recovery-club", note: "Recovery con el club. Sin trabajo Óptimo." },
   "2026-11-09": { mdTag: "MD+2", kind: "libre", note: "Día libre." },
   "2026-11-10": { mdTag: "MD-4", kind: "libre", note: "Día libre." },
@@ -477,18 +477,56 @@ export const DAY_OVERRIDES: Record<string, { mdTag: string | null; kind: DayOver
   "2026-12-09": { mdTag: "MD-3", kind: "md-movido", sourceMd: "MD+2", sinCampo: true }
 };
 
-// Vacaciones del club: del día después del partido del 12-dic al 4-ene (ambos incluidos). Más trabajo Óptimo;
-// alguna sesión puede ser presencial en Sevilla. Las sesiones se concretan aparte.
+// Vacaciones del club: del día después del partido del 12-dic al 4-ene (ambos incluidos).
+// Del 21-dic al 3-ene manda PLAN_CLUB_INVIERNO, más abajo.
 export const VACACIONES = { desde: "2026-12-13", hasta: "2027-01-04" };
 for (
   let d = new Date(`${VACACIONES.desde}T12:00:00Z`);
   d.toISOString().slice(0, 10) <= VACACIONES.hasta;
   d.setUTCDate(d.getUTCDate() + 1)
 ) {
-  DAY_OVERRIDES[d.toISOString().slice(0, 10)] = {
+  const iso = d.toISOString().slice(0, 10);
+  DAY_OVERRIDES[iso] = {
     mdTag: "Vac.",
     kind: "vacaciones",
-    note: "Vacaciones del club hasta el 4 de enero. Te pasamos las sesiones de Óptimo; alguna puede ser presencial en Sevilla."
+    note: `Vacaciones del club hasta el 4 de enero.${iso < "2026-12-21" ? " El 22 de diciembre empieza el plan que te ha dado tu club." : ""}`
+  };
+}
+
+// Plan de Widzew para las vacaciones («2nd GROUP», PDF del club, 14-dic-2026). El club no da el contenido de las sesiones.
+// La etiqueta corta es la que pinta el calendario: su color sale de loadClassForMdTag y su ración, de dayTypeFromMdTag.
+const SESIONES_CLUB = {
+  resistencia: { mdTag: "Resist.", title: "Resistencia y core" },
+  fuerza: { mdTag: "Fuerza", title: "Fuerza de tren inferior" },
+  intervalos: { mdTag: "Interv.", title: "Intervalos y fuerza de tren superior" }
+};
+const PLAN_CLUB_INVIERNO: Record<string, [keyof typeof SESIONES_CLUB, 1 | 2 | 3] | null> = {
+  "2026-12-21": null,
+  "2026-12-22": ["resistencia", 1],
+  "2026-12-23": ["fuerza", 1],
+  "2026-12-24": ["intervalos", 1],
+  "2026-12-25": null,
+  "2026-12-26": ["resistencia", 2],
+  "2026-12-27": ["fuerza", 2],
+  "2026-12-28": ["intervalos", 2],
+  "2026-12-29": null,
+  "2026-12-30": ["resistencia", 3],
+  "2026-12-31": ["fuerza", 3],
+  "2027-01-01": ["intervalos", 3],
+  "2027-01-02": null,
+  "2027-01-03": null
+};
+for (const [iso, sesion] of Object.entries(PLAN_CLUB_INVIERNO)) {
+  if (!sesion) {
+    DAY_OVERRIDES[iso] = { mdTag: "Desc.", kind: "libre", title: "Descanso", note: "Descanso, según el plan de tu club (Widzew)." };
+    continue;
+  }
+  const { mdTag, title } = SESIONES_CLUB[sesion[0]];
+  DAY_OVERRIDES[iso] = {
+    mdTag,
+    kind: "club",
+    title: `${title} (${sesion[1]} de 3)`,
+    note: "Sesión del plan de tu club (Widzew) para las vacaciones. Los ejercicios son los que te marque el club."
   };
 }
 
