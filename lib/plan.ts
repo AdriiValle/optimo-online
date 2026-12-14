@@ -402,7 +402,7 @@ function buildOverridePlan(
   return {
     date: iso,
     mdTag: o.mdTag,
-    title: o.kind === "amistoso" && rivalShort ? `Amistoso · ${rivalShort}` : titles[o.kind] ?? o.kind,
+    title: o.kind === "amistoso" && rivalShort ? `Amistoso · ${rivalShort}` : o.title ?? titles[o.kind] ?? o.kind,
     minutes: null,
     blocks: [{ kind: "note", text: o.note ?? titles[o.kind] ?? o.kind }],
     ...(o.kind === "amistoso"
@@ -467,7 +467,11 @@ export function loadClassForMdTag(tag: string | null) {
     "MD+1": "load-md-plus1",
     "MD-3": "load-md-minus3",
     "MD-4": "load-md-minus4",
-    "MD-5": "load-md-minus5"
+    "MD-5": "load-md-minus5",
+    // Sesiones del club en vacaciones: mismos tintes, de suave a fuerte.
+    "Resist.": "load-md-minus2",
+    "Interv.": "load-md-minus3",
+    "Fuerza": "load-md-minus4"
   };
   return byTag[tag] ?? null;
 }
