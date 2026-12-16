@@ -1,4 +1,4 @@
-﻿// PRO-18 fase 1: recorrido de la app con el rol online_app (sin BYPASSRLS) en una rama de prueba.
+// PRO-18 fase 1: recorrido de la app con el rol online_app (sin BYPASSRLS) en una rama de prueba.
 // Entra con las 6 cuentas por el login de verdad (NextAuth) y pasa por pÃ¡ginas y API de cada papel,
 // con escrituras incluidas (la rama es una copia: lo escrito ahÃ­ no llega a producciÃ³n).
 // Un 500 o un error de permisos en el log del servidor es lo que se busca.
@@ -7,7 +7,9 @@
 import { sql } from "@/lib/db";
 import { withRls } from "@/lib/rls";
 
-const BASE = process.env.AUTH_URL ?? "http://localhost:3010";
+// RECORRIDO_URL: otra base (una preview de Vercel); VERCEL_SHARE: el token _vercel_share de esa preview.
+const BASE = process.env.RECORRIDO_URL ?? process.env.AUTH_URL ?? "http://localhost:3010";
+const SHARE = process.env.VERCEL_SHARE ?? "";
 const PASSWORD = process.env.PRUEBA_PASSWORD ?? "";
 const today = new Date().toISOString().slice(0, 10);
 const fails: string[] = [];
@@ -37,6 +39,7 @@ class Client {
     return { status: res.status, text: await res.text(), location: res.headers.get("location") };
   }
   async login(email: string) {
+    if (SHARE) await this.req("GET", `/?_vercel_share=${SHARE}`);
     const { text } = await this.req("GET", "/api/auth/csrf");
     const { csrfToken } = JSON.parse(text);
     await this.req("POST", "/api/auth/callback/credentials", undefined,
