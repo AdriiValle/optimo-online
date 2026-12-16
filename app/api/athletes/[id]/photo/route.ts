@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { currentUser, rlsFrom } from "@/lib/auth";
 import { withRls } from "@/lib/rls";
 import { canSeeAthlete, canSeeAthleteNutrition } from "@/lib/access";
@@ -6,11 +7,13 @@ import { athleteById, photoFor } from "@/lib/queries";
 import { PHOTO_MAX_BYTES, PHOTO_MIME } from "@/lib/constants";
 
 type Params = { params: Promise<{ id: string }> };
+const Id = z.string().uuid();
 
 export async function GET(_req: Request, { params }: Params) {
   const user = await currentUser();
   if (!user) return unauthenticated();
   const { id } = await params;
+  if (!Id.safeParse(id).success) return notFound();
   if (!(await canSeeAthleteNutrition(user, id))) return notFound();
 
   const photo = await withRls(rlsFrom(user), (tx) => photoFor(tx, id));
@@ -27,7 +30,7 @@ export async function POST(req: Request, { params }: Params) {
   const user = await currentUser();
   if (!user) return unauthenticated();
   const { id } = await params;
-  if (!canSeeAthlete(user, id)) return notFound();
+  if (!Id.safeParse(id).success || !canSeeAthlete(user, id)) return notFound();
 
   const form = await req.formData().catch(() => null);
   const file = form?.get("photo");
