@@ -55,6 +55,7 @@ const Schema = z
 const NOT_SAVED = Symbol("not-saved");
 
 type Ctx = { params: Promise<{ id: string }> };
+const Id = z.string().uuid();
 
 /** Lo que el deportista no puede ver ni mandar: la parte de dieta (la fija la nutricionista) y las zonas (admin). */
 const DIET_KEYS = ["allergies", "intolerances", "showNumbers", "dietGoal", "targetOverrides"] as const;
@@ -66,6 +67,7 @@ const NUTRITIONIST_FORBIDDEN = ["hrMax", "hrZones"] as const;
 async function authorize(athleteId: string) {
   const user = await currentUser();
   if (!user) return { error: unauthenticated() } as const;
+  if (!Id.safeParse(athleteId).success) return { error: notFound() } as const;
   if (user.role === "athlete") {
     if (!canSeeAthlete(user, athleteId)) return { error: notFound() } as const;
     return { user } as const;

@@ -13,7 +13,7 @@ Escrito: 2026-12-16
 - Hecho: 2026-12-14 21:33 · PRO-8, plan del club de Visus (21-dic a 3-ene) **publicado**: `main` `e5e5ed4` y los 23 días (13-dic a 4-ene) grabados en producción; los otros 259 días, sin cambios. Copia de antes y de después en `Optimo/copias-online/` (fuera de git). Sin ver: la ficha real de Ricardo y su tarjeta de Nutrición.
 - Pendiente de confirmar, cerca de la fecha: Adrián cree que Visus viene a Sevilla a entrenar el 28, 29 y 30 de diciembre. El 29 es descanso en el plan del club. No está en la app.
 - Siguiente:
-  0. PRO-21: subir `dev` cuando el máster lo diga; después, mismo 404 para id no uuid en `/api/athletes/[id]/profile|nutrition` y PATCH (siendo admin).
+  0. PRO-21: subir `dev` cuando el máster lo diga (remate de las rutas `/api/athletes/[id]/*` ya hecho, 33/33).
   1. A los días, con el OK de Adrián, borrar las ramas Neon `backup-pre-entrenos` y `prueba-entrenos`.
   Volver atrás: no usar `optimo-online-hjsuhk1z1`, que esperaba esas tablas (la ficha abre, sin la tarjeta); mejor revertir el commit en `main`.
 - CURSOR: — · PRO-SEMANA: — · PRO-CERO: —

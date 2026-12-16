@@ -20,3 +20,9 @@ PRO-21: el middleware respondía mal en las API. Hecho en `dev`, sin push.
 - `next build` ni producción/preview (sin push, a propósito).
 - El cliente ante un 401: antes, con la sesión caducada, un `fetch` seguía el 307 y recibía el HTML del login; ahora recibe 401 JSON y verá su mensaje de error en vez de un fallo al leer el JSON. No lo miré pantalla a pantalla.
 - Otras rutas `/api/athletes/[id]/*` (profile, nutrition, PATCH) con id que no es uuid, siendo admin: probablemente 500 igual que la foto. Fuera del encargo: queda como siguiente.
+
+## Remate (mismo día, encargo del máster)
+- `app/api/athletes/[id]/route.ts` (PATCH), `profile/route.ts` (GET y PATCH, en `authorize`) y `nutrition/route.ts` (PATCH): id que no es uuid → 404 JSON antes de tocar la base, también siendo admin. Mismo `z.string().uuid()` que la ruta de foto. No hay más rutas bajo `/api/athletes/[id]/` (foto ya estaba).
+- `verify-api-auth.ts`: +8 casos de admin (4 rutas × id que no es uuid / que no existe), con cuerpos válidos para que decida el id. Ahora son 33.
+- Con el cambio: **33/33**. Con a91db4d: **4 fallos**, los 4 de «no es uuid» con 500. Los de «no existe» ya daban 404, porque `athleteById` y los `update … where id` no encuentran fila. Esas pruebas no escriben: con un id que no existe no se toca ninguna fila, y el PATCH de perfil deshace la transacción.
+- `tsc`: 0. Misma rama Neon de prueba (`ep-nameless-cloud-b9j9qwrj`), servidor propio en 3011 ya parado; `tsconfig.json` y `next-env.d.ts` devueltos.

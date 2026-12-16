@@ -88,6 +88,19 @@ async function main() {
   await step(admin, "subir foto a uno que no existe → 404 JSON", "POST", `/api/athletes/${ghost}/photo`, 404, { json: true, body: photo });
   await step(admin, "subir foto con id que no es uuid → 404 JSON", "POST", "/api/athletes/xyz/photo", 404, { json: true, body: photo });
   await step(admin, "ver foto con id que no es uuid → 404 JSON", "GET", "/api/athletes/xyz/photo", 404, { json: true });
+  // Cuerpos válidos: así decide el id. Con un id que no existe, los update no tocan ninguna fila.
+  const bodies: [string, string, unknown][] = [
+    ["PATCH", "", { name: "Prueba PRO-21" }],
+    ["GET", "/profile", undefined],
+    ["PATCH", "/profile", { hrMax: 190 }],
+    ["PATCH", "/nutrition", { dietNotes: null, supplements: [] }]
+  ];
+  for (const [method, sub, body] of bodies) {
+    for (const [what, id] of [["no es uuid", "xyz"], ["no existe", ghost]]) {
+      await step(admin, `${sub || "ficha"}: id que ${what} → 404 JSON`, method, `/api/athletes/${id}${sub}`, 404,
+        { json: true, body: body === undefined ? undefined : () => JSON.stringify(body) });
+    }
+  }
 
   console.log(fails.length ? `\n${fails.length} FALLOS\n${fails.join("\n")}` : "\nPRO-21 OK");
   process.exit(fails.length ? 1 : 0);
