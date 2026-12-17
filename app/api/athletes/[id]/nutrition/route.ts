@@ -18,6 +18,7 @@ const PatchSchema = z.object({
 });
 
 type RouteCtx = { params: Promise<{ id: string }> };
+const Id = z.string().uuid();
 
 export async function PATCH(req: Request, ctx: RouteCtx) {
   const user = await currentUser();
@@ -25,6 +26,7 @@ export async function PATCH(req: Request, ctx: RouteCtx) {
   if (user.role !== "admin" && user.role !== "nutritionist") return notFound();
 
   const { id: athleteId } = await ctx.params;
+  if (!Id.safeParse(athleteId).success) return notFound();
   if (!(await canSeeAthleteNutrition(user, athleteId))) return notFound();
   const json = await req.json().catch(() => null);
   const parsed = PatchSchema.safeParse(json);

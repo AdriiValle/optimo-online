@@ -869,8 +869,29 @@ CREATE INDEX IF NOT EXISTS runs_athlete_date_idx ON runs (athlete_id, date);
 ALTER TABLE runs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE runs FORCE ROW LEVEL SECURITY;
 
--- La app conecta con BYPASSRLS: la barrera real es canSeeAthlete en cada ruta de app/api/runs.
+-- Barreras: canSeeAthlete en cada ruta de app/api/runs y esta política (la app entra como online_app, sin BYPASSRLS).
 DROP POLICY IF EXISTS runs_all ON runs;
 CREATE POLICY runs_all ON runs
   USING (app_is_admin() OR athlete_id = app_athlete_id())
   WITH CHECK (app_is_admin() OR athlete_id = app_athlete_id());
+
+-- ============================================================
+-- PRO-18 fase 1: la app entra con online_app, sin BYPASSRLS y sin ser dueña de nada.
+-- Así las políticas de arriba mandan de verdad. Los scripts de db/ (migrate, seeds) siguen
+-- con el dueño por DATABASE_URL_UNPOOLED. La contraseña NO va aquí: se pone aparte con
+-- `alter role online_app password '…'` y vive solo en Vercel (DATABASE_URL).
+-- Vuelta atrás: DATABASE_URL de Vercel otra vez con el dueño y redesplegar.
+-- ============================================================
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'online_app') THEN
+    CREATE ROLE online_app LOGIN NOBYPASSRLS NOINHERIT NOCREATEDB NOCREATEROLE CONNECTION LIMIT 10;
+  END IF;
+END $$;
+ALTER ROLE online_app SET statement_timeout = '15s';
+GRANT USAGE ON SCHEMA public TO online_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO online_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO online_app;
+-- Tablas nuevas que cree el dueño en migraciones futuras: mismos permisos sin acordarse.
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO online_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO online_app;

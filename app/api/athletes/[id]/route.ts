@@ -11,12 +11,13 @@ const Schema = z.object({
 });
 
 type Params = { params: Promise<{ id: string }> };
+const Id = z.string().uuid();
 
 export async function PATCH(req: Request, { params }: Params) {
   const user = await currentUser();
   if (!user) return unauthenticated();
   const { id } = await params;
-  if (!canSeeAthlete(user, id)) return notFound();
+  if (!Id.safeParse(id).success || !canSeeAthlete(user, id)) return notFound();
 
   const json = await req.json().catch(() => null);
   const parsed = Schema.safeParse(json);

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import type { UserRole } from "@/lib/types";
+import { notFound, unauthenticated } from "@/lib/errors";
 
 function homeFor(role: UserRole, athleteId: string | null) {
   if (role === "admin") return "/panel";
@@ -21,6 +22,9 @@ function nutritionistOwnAccountApi(pathname: string) {
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;
+  const isApi = pathname.startsWith("/api/");
+  // En /api, JSON 404: reescribir un POST con archivo a la página de 404 daba 500.
+  const hidden = () => (isApi ? notFound() : NextResponse.rewrite(new URL("/__not_found", req.url)));
   const isPublic =
     pathname.startsWith("/login") ||
     pathname.startsWith("/api/auth") ||
@@ -40,6 +44,7 @@ export default auth((req) => {
   }
 
   if (!session?.user) {
+    if (isApi) return unauthenticated();
     const login = new URL("/login", req.url);
     login.searchParams.set("from", pathname);
     return NextResponse.redirect(login);
@@ -47,27 +52,27 @@ export default auth((req) => {
 
   const isNutritionArea = pathname === "/nutricion" || pathname.startsWith("/nutricion/") || pathname.startsWith("/api/nutrition");
   if (isNutritionArea && session.user.role !== "nutritionist") {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   if (session.user.role === "nutritionist" && NUTRITIONIST_BLOCKED.some((p) => pathname.startsWith(p))) {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   if (session.user.role === "nutritionist" && isOwnAccountApi(pathname) && !nutritionistOwnAccountApi(pathname)) {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   if (pathname.startsWith("/panel") && session.user.role !== "admin") {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   if (pathname.startsWith("/api/admin") && session.user.role !== "admin") {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   if (isOwnAccountApi(pathname) && session.user.role !== "athlete" && session.user.role !== "admin" && session.user.role !== "nutritionist") {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   if (pathname === "/ajustes" && session.user.role === "admin") {
@@ -79,21 +84,21 @@ export default auth((req) => {
   }
 
   if (pathname.startsWith("/panel/ajustes") && session.user.role !== "admin") {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   const athletePage = pathname.match(/^\/a\/([^/]+)/);
   if (athletePage && session.user.role === "athlete" && athletePage[1] !== session.user.athleteId) {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   const athleteApi = pathname.match(/^\/api\/athletes\/([^/]+)/);
   if (athleteApi && session.user.role === "athlete" && athleteApi[1] !== session.user.athleteId) {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   if (pathname === "/api/athletes" && session.user.role !== "admin") {
-    return NextResponse.rewrite(new URL("/__not_found", req.url));
+    return hidden();
   }
 
   return NextResponse.next();
